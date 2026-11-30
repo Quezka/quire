@@ -195,11 +195,10 @@ class NotesView(Page):
         self.right.body.addLayout(self._format_bar())
         self.right.add(self.editor, 1)
 
-        body = QHBoxLayout()
-        body.setSpacing(16)
-        body.addWidget(left)
-        body.addWidget(self.right, 1)
-        self.root.addLayout(body, 1)
+        from quezka_ui.widgets import Split
+        body = Split("quire-notes")  # drag the gap: wider list | wider editor (remembered)
+        body.add(left, size=260).add(self.right, 1)
+        self.root.addWidget(body, 1)
 
         self._timer = QTimer(self, singleShot=True, interval=700, timeout=self.flush)
         relay.changed.connect(self._changed)

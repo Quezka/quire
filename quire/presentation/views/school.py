@@ -283,17 +283,21 @@ class SchoolView(Page):
         side.addWidget(coming, 3)
         side.addWidget(lessons, 2)
 
-        body = QHBoxLayout()
-        body.setSpacing(16)
-        body.addLayout(main, 3)
-        body.addLayout(side, 2)
+        from quezka_ui.widgets import Split
+        main_box, side_box = QWidget(), QWidget()
+        main.setContentsMargins(0, 0, 0, 0)
+        side.setContentsMargins(0, 0, 0, 0)
+        main_box.setLayout(main)
+        side_box.setLayout(side)
+        body = Split("quire-school")  # grades | coming + lessons, resizable
+        body.add(main_box, 3).add(side_box, 2)
 
         holder = QWidget()
         column = QVBoxLayout(holder)
         column.setContentsMargins(0, 0, 0, 0)
         column.setSpacing(16)
         column.addLayout(tiles)
-        column.addLayout(body, 1)
+        column.addWidget(body, 1)
         return holder
 
     # ---- state ----------------------------------------------------------------

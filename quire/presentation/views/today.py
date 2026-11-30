@@ -130,10 +130,9 @@ class TodayView(Page):
         side_scroll.setWidget(side_box)
         side_scroll.viewport().setAutoFillBackground(False)
         side_box.setAutoFillBackground(False)
-        body = QHBoxLayout()
-        body.setSpacing(16)
-        body.addWidget(timeline, 5)
-        body.addWidget(side_scroll, 3)
+        from quezka_ui.widgets import Split
+        body = Split("quire-today")  # day | side column, user drags the gap (remembered)
+        body.add(timeline, 5).add(side_scroll, 3)
         # compact (split screen): one column at a time, switch on top
         self.view_switch = Segmented([("day", _("Day")), ("todo", _("To do"))])
         self.view_switch.set_value("day")
@@ -142,7 +141,7 @@ class TodayView(Page):
         self._timeline, self._side = timeline, side_scroll
         self._digest_btn = brief
         self.root.addWidget(self.view_switch, 0, Qt.AlignLeft)
-        self.root.addLayout(body, 1)
+        self.root.addWidget(body, 1)
         fit.on_size_class(self, self._size_class)
 
         relay.changed.connect(self._changed)
