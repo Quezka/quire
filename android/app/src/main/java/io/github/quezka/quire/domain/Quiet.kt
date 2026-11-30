@@ -11,10 +11,11 @@ data class QuietSettings(
     val classes: Boolean = true,
     val events: Boolean = true,
     val shifts: Boolean = false,
+    val markedOnly: Boolean = false, // events: only those marked #quiet
 ) {
-    fun wants(kind: ItemKind) = when (kind) {
+    fun wants(item: AgendaItem) = when (item.kind) {
         ItemKind.CLASS -> classes
-        ItemKind.EVENT -> events
+        ItemKind.EVENT -> Quiet.marked(item.title, item.details) || (events && !markedOnly)
         ItemKind.SHIFT -> shifts
         ItemKind.ROUTINE -> false
     }
@@ -24,6 +25,7 @@ data class QuietSettings(
         settings.set("quiet.classes", if (classes) "1" else "0")
         settings.set("quiet.events", if (events) "1" else "0")
         settings.set("quiet.shifts", if (shifts) "1" else "0")
+        settings.set("quiet.marked_only", if (markedOnly) "1" else "0")
     }
 
     companion object {
@@ -31,7 +33,7 @@ data class QuietSettings(
             val d = QuietSettings()
             fun flag(name: String, default: Boolean) = settings.get("quiet.$name")?.let { it == "1" } ?: default
             return QuietSettings(flag("enabled", d.enabled), flag("classes", d.classes),
-                flag("events", d.events), flag("shifts", d.shifts))
+                flag("events", d.events), flag("shifts", d.shifts), flag("marked_only", d.markedOnly))
         }
     }
 }
@@ -39,6 +41,18 @@ data class QuietSettings(
 data class QuietStatus(val active: Boolean, val until: LocalDateTime?, val nextStart: LocalDateTime?)
 
 object Quiet {
+    const val TAG = "#quiet" // in an event's title or details: silence just this one (= desktop services/quiet.py)
+
+    fun marked(title: String, details: String): Boolean =
+        (title + " " + details).lowercase().split(Regex("\\s+")).any { it.trim('.', ',', ';', ':', '!', '?', '(', ')') == TAG }
+
+    fun withMark(details: String, on: Boolean): String {
+        val kept = details.lines().filter { it.trim().lowercase() != TAG }
+            .map { line -> if (line.lowercase().contains(TAG)) line.split(" ").filter { it.lowercase() != TAG }.joinToString(" ") else line }
+        val text = kept.joinToString("\n").trimEnd()
+        return if (on) (if (text.isEmpty()) TAG else "$text\n$TAG") else text
+    }
+
     fun merge(periods: List<Pair<LocalDateTime, LocalDateTime>>): List<Pair<LocalDateTime, LocalDateTime>> {
         val merged = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
         for ((start, end) in periods.sortedBy { it.first }) {
@@ -55,7 +69,7 @@ object Quiet {
         val found = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
         for (day in listOf(now.toLocalDate(), now.toLocalDate().plusDays(1))) {
             for (item in itemsOn(day)) {
-                if (item.isMilestone || item.isAllDay || !settings.wants(item.kind)) continue
+                if (item.isMilestone || item.isAllDay || !settings.wants(item)) continue
                 val midnight = day.atStartOfDay()
                 found += midnight.plusMinutes(item.start.toLong()) to midnight.plusMinutes(item.end.toLong())
             }

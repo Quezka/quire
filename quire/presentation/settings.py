@@ -137,9 +137,11 @@ class SettingsDialog(SettingsWindow):
         self.quiet_classes = QCheckBox(_("Classes"), checked=quiet.classes)
         self.quiet_events = QCheckBox(_("Events"), checked=quiet.events)
         self.quiet_shifts = QCheckBox(_("Work shifts"), checked=quiet.shifts)
+        self.quiet_marked = QCheckBox(_("Only events marked #quiet"), checked=quiet.marked_only)
+        self.quiet_marked.setToolTip(_("Tick \"Do Not Disturb during this event\" in an event, or write #quiet in it."))
         quiet_kinds = QHBoxLayout()
         quiet_kinds.setSpacing(18)
-        for box in (self.quiet_classes, self.quiet_events, self.quiet_shifts):
+        for box in (self.quiet_classes, self.quiet_events, self.quiet_marked, self.quiet_shifts):
             quiet_kinds.addWidget(box)
             box.toggled.connect(lambda _on: self._quiet_changed())
         quiet_kinds.addStretch()
@@ -292,10 +294,12 @@ class SettingsDialog(SettingsWindow):
         on = self.quiet_on.isChecked() and self.quiet_on.isEnabled()
         for box in (self.quiet_classes, self.quiet_events, self.quiet_shifts):
             box.setEnabled(on)
+        self.quiet_marked.setEnabled(on and self.quiet_events.isChecked())
         if save:
             self.services.quiet.save_settings(QuietSettings(
                 self.quiet_on.isChecked(), self.quiet_classes.isChecked(),
-                self.quiet_events.isChecked(), self.quiet_shifts.isChecked()))
+                self.quiet_events.isChecked(), self.quiet_shifts.isChecked(),
+                self.quiet_marked.isChecked()))
 
     def _show_sync(self):
         from .sync_ui import status_text

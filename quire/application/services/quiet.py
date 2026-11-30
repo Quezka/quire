@@ -9,6 +9,24 @@ from ..ports import Clock, KeyValueStore, QuietSwitch
 from .planner import PlannerService
 
 CHECK_DAYS = 1  # look this many days past today for what is coming
+QUIET_TAG = "#quiet"  # in an event's title or details: silence just this one (synced with the event, no new field)
+
+
+def marked_quiet(title: str, details: str) -> bool:
+    """`#quiet` as a word in the title or details (same rule as the phone's `Quiet.marked`)."""
+    words = (title + " " + details).lower().split()
+    return QUIET_TAG in (w.strip(".,;:!?()") for w in words)
+
+
+def with_quiet_mark(details: str, on: bool) -> str:
+    """Details with the `#quiet` mark added (own line at the end) or every one taken out."""
+    kept = [line for line in details.splitlines() if line.strip().lower() != QUIET_TAG]
+    kept = [" ".join(w for w in line.split(" ") if w.lower() != QUIET_TAG) if QUIET_TAG in line.lower() else line
+            for line in kept]
+    text = "\n".join(kept).rstrip()
+    if on:
+        text = (text + "\n" if text else "") + QUIET_TAG
+    return text
 
 
 @dataclass(frozen=True)
@@ -20,6 +38,7 @@ class QuietSettings:
     classes: bool = True
     events: bool = True
     shifts: bool = False
+    marked_only: bool = False  # events: only those marked #quiet
 
 
 @dataclass(frozen=True)
@@ -71,10 +90,11 @@ class QuietService:
             return default if value is None else value == "1"
 
         return QuietSettings(flag("enabled", d.enabled), flag("classes", d.classes),
-                             flag("events", d.events), flag("shifts", d.shifts))
+                             flag("events", d.events), flag("shifts", d.shifts),
+                             flag("marked_only", d.marked_only))
 
     def save_settings(self, settings: QuietSettings):
-        for name in ("enabled", "classes", "events", "shifts"):
+        for name in ("enabled", "classes", "events", "shifts", "marked_only"):
             self._settings.set(self.PREFIX + name, "1" if getattr(settings, name) else "0")
         self.tick()
 
@@ -86,11 +106,14 @@ class QuietService:
 
     # ---- what is quiet when ----
 
-    def _wanted(self, kind: ItemKind, settings: QuietSettings) -> bool:
+    def _wanted(self, item, settings: QuietSettings) -> bool:
+        kind = item.kind
         if kind is ItemKind.CLASS:
             return settings.classes
         if kind is ItemKind.EVENT:
-            return settings.events
+            if marked_quiet(item.title, item.details):
+                return True  # marked by hand: always, even with events off
+            return settings.events and not settings.marked_only
         if kind in (ItemKind.SHIFT, ItemKind.WEEKLY_SHIFT):
             return settings.shifts
         return False
@@ -100,7 +123,7 @@ class QuietService:
         today = now.date()
         found = []
         for item in self._planner.items_between(today, today + timedelta(days=CHECK_DAYS)):
-            if item.is_milestone or item.is_all_day or not self._wanted(item.kind, settings):
+            if item.is_milestone or item.is_all_day or not self._wanted(item, settings):
                 continue
             midnight = datetime.combine(item.day, time())
             found.append((midnight + timedelta(minutes=item.time.start),

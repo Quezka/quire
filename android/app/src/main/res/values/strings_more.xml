@@ -545,4 +545,6 @@
     <string name="plan_nothing">Nothing to plan: no open tasks for this day, or no free time left.</string>
     <string name="plan_add">Add to my day</string>
     <string name="plan_added">Added to your day.</string>
+    <string name="quiet_this_event">Do Not Disturb during this event</string>
+    <string name="quiet_marked_only">Only events marked #quiet</string>
 </resources>

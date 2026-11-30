@@ -565,4 +565,6 @@
     <string name="plan_nothing">Нечего планировать: на этот день нет открытых задач или нет свободного времени.</string>
     <string name="plan_add">Добавить в день</string>
     <string name="plan_added">Добавлено в день.</string>
+    <string name="quiet_this_event">Не беспокоить во время события</string>
+    <string name="quiet_marked_only">Только события с меткой #quiet</string>
 </resources>

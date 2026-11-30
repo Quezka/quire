@@ -370,6 +370,8 @@ class EventDialog(QDialog):
         self._form = form
         form.addRow(_("Colour"), self.color)
         form.addRow(_("Details"), self.details)
+        self.quiet = QCheckBox(_("Do Not Disturb during this event"))
+        form.addRow("", self.quiet)
 
         layout = QVBoxLayout(self)
         layout.addLayout(form)
@@ -384,7 +386,9 @@ class EventDialog(QDialog):
             self.milestone.setChecked(e.is_milestone)
             self.all_day.setChecked(e.is_all_day)
             self.color.setColor(e.color)
-            self.details.setPlainText(e.details)
+            from ..application.services.quiet import marked_quiet, with_quiet_mark
+            self.quiet.setChecked(marked_quiet(e.title, e.details))
+            self.details.setPlainText(with_quiet_mark(e.details, False))  # the box shows the mark
         else:
             self.date.setDate(to_qdate(day or self.planner.today()))
             self.milestone.setChecked(milestone)
@@ -407,11 +411,13 @@ class EventDialog(QDialog):
             self.title.setPlaceholderText(_("What's happening?"))
 
     def _save(self):
+        from ..application.services.quiet import with_quiet_mark
+
         def save():
             data = EventInput(self.date.date().toPython(), qtime_to_min(self.start.time()),
                               qtime_to_min(self.end.time()), self.title.text().strip(),
-                              self.details.toPlainText(), self.color.color(),
-                              self.milestone.isChecked(), self.all_day.isChecked())
+                              with_quiet_mark(self.details.toPlainText(), self.quiet.isChecked()),
+                              self.color.color(), self.milestone.isChecked(), self.all_day.isChecked())
             self.planner.save_event(self.event_id, data)
 
         if attempt(self, save):
