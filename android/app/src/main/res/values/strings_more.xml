@@ -601,4 +601,23 @@
     <string name="vault_website">Website</string>
     <string name="vault_notes">Notes</string>
     <string name="vault_save">Save</string>
+    <string name="nav_meals">Meals</string>
+    <string name="meals_hint">What you\'ll eat this week, what to cook ahead, what to buy</string>
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snack">Snack</string>
+    <string name="meal_shopping">Shopping list</string>
+    <string name="meal_shopping_empty">Add ingredients to your meals and they show up here.</string>
+    <string name="meal_prep_week">Meal prep</string>
+    <string name="meal_add">Add a meal</string>
+    <string name="meal_name">Meal</string>
+    <string name="meal_ingredients">Ingredients (one per line)</string>
+    <string name="meal_prep_ahead">Cook it ahead</string>
+    <string name="digest_for_breakfast">for breakfast</string>
+    <string name="digest_for_lunch">for lunch</string>
+    <string name="digest_for_dinner">for dinner</string>
+    <string name="digest_as_snack">as a snack</string>
+    <string name="digest_meals">To eat: %1$s.</string>
+    <string name="digest_prep">Cook ahead today: %1$s.</string>
 </resources>

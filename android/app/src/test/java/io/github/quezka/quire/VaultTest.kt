@@ -48,3 +48,14 @@ class VaultTest {
         assertTrue(Passwords.strength("abc") <= 1)
     }
 }
+
+class MealsRulesTest {
+    @org.junit.Test fun shoppingListMatchesDesktop() {
+        val d = java.time.LocalDate.of(2026, 12, 1)
+        val meals = listOf(io.github.quezka.quire.domain.Meal("a", d, "dinner", "Pasta", "- Pasta\n- tomatoes\n"),
+            io.github.quezka.quire.domain.Meal("b", d, "lunch", "Salad", "Tomatoes\nfeta"),
+            io.github.quezka.quire.domain.Meal("c", d.plusDays(1), "breakfast", "Eggs", "eggs"))
+        org.junit.Assert.assertEquals(listOf("Tomatoes" to 2, "feta" to 1, "Pasta" to 1, "eggs" to 1),
+            io.github.quezka.quire.domain.Meals.shoppingList(meals))
+    }
+}

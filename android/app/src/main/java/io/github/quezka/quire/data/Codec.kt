@@ -1,6 +1,7 @@
 package io.github.quezka.quire.data
 
 import io.github.quezka.quire.domain.Idea
+import io.github.quezka.quire.domain.Meal
 import io.github.quezka.quire.domain.ClassSlot
 import io.github.quezka.quire.domain.Course
 import io.github.quezka.quire.domain.Event
@@ -177,6 +178,19 @@ object Codec {
     fun ideaData(i: Idea, previous: JsonObject?) = merged(previous, mapOf(
         "text" to JsonPrimitive(i.text), "created" to JsonPrimitive(i.created.format(SECONDS)),
         "done" to JsonPrimitive(i.done)))
+
+    // ---- meals ----
+
+    fun meal(r: SyncRecord): Meal? {
+        val d = r.data!!
+        val day = d.strOrNull("day")?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return null
+        return Meal(r.uid, day, d.str("slot", "dinner"), d.str("title"), d.str("ingredients"),
+            d.strOrNull("prep")?.let { runCatching { LocalDate.parse(it) }.getOrNull() })
+    }
+
+    fun mealData(m: Meal, previous: JsonObject?) = merged(previous, mapOf(
+        "day" to JsonPrimitive(m.day.toString()), "slot" to JsonPrimitive(m.slot), "title" to JsonPrimitive(m.title),
+        "ingredients" to JsonPrimitive(m.ingredients), "prep" to (m.prepDay?.let { JsonPrimitive(it.toString()) } ?: kotlinx.serialization.json.JsonNull)))
 
     // ---- routines ----
 

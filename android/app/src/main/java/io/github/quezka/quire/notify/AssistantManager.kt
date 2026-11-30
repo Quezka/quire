@@ -74,7 +74,8 @@ class AssistantManager(
      *  (today), evening after (tomorrow, and today's ideas). */
     data class DigestParts(val morning: Boolean, val day: java.time.LocalDate, val items: List<io.github.quezka.quire.domain.AgendaItem>,
                            val due: List<io.github.quezka.quire.domain.Task>, val overdue: Int, val ideas: List<String>,
-                           val held: List<Pair<String, Int>>, val main: String?, val resurfaced: io.github.quezka.quire.domain.Idea?)
+                           val held: List<Pair<String, Int>>, val main: String?, val resurfaced: io.github.quezka.quire.domain.Idea?,
+                           val meals: List<io.github.quezka.quire.domain.Meal> = emptyList(), val prep: List<String> = emptyList())
 
     fun digestParts(): DigestParts {
         val t = now()
@@ -88,7 +89,8 @@ class AssistantManager(
         val main = tasks.firstOrNull { it.uid == mainUid && !it.done }?.title
         val back = io.github.quezka.quire.domain.Ideas.resurface(all, today, seenIdeas())
         return DigestParts(morning, day.day, day.items, Assistant.dueOn(tasks, day.day), Assistant.overdue(tasks, today),
-            ideas.filter { !it.done }.map { it.text }, Assistant.heldLines(hub.held()), main, back)
+            ideas.filter { !it.done }.map { it.text }, Assistant.heldLines(hub.held()), main, back,
+            repo.mealsBetween(day.day, day.day), repo.prepOn(day.day).map { it.title })
     }
 
     private fun seenIdeas(): Map<String, String> = settings.get("ideas.seen").orEmpty().lines()

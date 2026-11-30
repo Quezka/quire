@@ -621,4 +621,23 @@
     <string name="vault_website">Сайт</string>
     <string name="vault_notes">Заметки</string>
     <string name="vault_save">Сохранить</string>
+    <string name="nav_meals">Питание</string>
+    <string name="meals_hint">Что ешь на этой неделе, что приготовить заранее, что купить</string>
+    <string name="meal_breakfast">Завтрак</string>
+    <string name="meal_lunch">Обед</string>
+    <string name="meal_dinner">Ужин</string>
+    <string name="meal_snack">Перекус</string>
+    <string name="meal_shopping">Список покупок</string>
+    <string name="meal_shopping_empty">Добавь ингредиенты к блюдам, и они появятся здесь.</string>
+    <string name="meal_prep_week">Заготовки</string>
+    <string name="meal_add">Добавить блюдо</string>
+    <string name="meal_name">Блюдо</string>
+    <string name="meal_ingredients">Ингредиенты (по одному на строку)</string>
+    <string name="meal_prep_ahead">Приготовить заранее</string>
+    <string name="digest_for_breakfast">на завтрак</string>
+    <string name="digest_for_lunch">на обед</string>
+    <string name="digest_for_dinner">на ужин</string>
+    <string name="digest_as_snack">на перекус</string>
+    <string name="digest_meals">Что поесть: %1$s.</string>
+    <string name="digest_prep">Приготовить сегодня заранее: %1$s.</string>
 </resources>

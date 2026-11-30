@@ -135,6 +135,18 @@ class Repository(
             .forEach { records.delete("dose", it.uid) }
         changed()
     }
+    // ---- meals (synced kind `meal`) ----
+    fun meals(): List<io.github.quezka.quire.domain.Meal> = records.live("meal").mapNotNull(Codec::meal)
+    fun mealsBetween(first: LocalDate, last: LocalDate) = meals().filter { it.day in first..last }
+        .sortedWith(compareBy({ it.day }, { io.github.quezka.quire.domain.Meals.SLOTS.indexOf(it.slot) }))
+    fun prepOn(day: LocalDate) = meals().filter { it.prepDay == day }.sortedBy { it.day }
+    fun saveMeal(m: io.github.quezka.quire.domain.Meal) {
+        val uid = m.uid.ifEmpty { Codec.newUid() }
+        records.save("meal", uid, Codec.mealData(m.copy(uid = uid), records.get("meal", uid)?.data))
+        changed()
+    }
+    fun deleteMeal(uid: String) { records.delete("meal", uid); changed() }
+
     fun ideas(): List<Idea> = Ideas.sorted(records.live("idea").mapNotNull(Codec::idea))
     fun addIdea(text: String): Idea? {
         val clean = text.trim()

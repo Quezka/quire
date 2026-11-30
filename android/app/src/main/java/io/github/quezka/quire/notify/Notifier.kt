@@ -243,6 +243,12 @@ class Notifier(private val context: Context) {
         p.items.filter { it.kind == routine }.sortedBy { it.start }.takeIf { it.isNotEmpty() }?.let { r ->
             add(context.getString(R.string.digest_routines, join(r.map { context.getString(R.string.digest_at, minutes(it.start), it.title) })))
         }
+        if (p.meals.isNotEmpty()) {
+            val slot = mapOf("breakfast" to R.string.digest_for_breakfast, "lunch" to R.string.digest_for_lunch,
+                "dinner" to R.string.digest_for_dinner, "snack" to R.string.digest_as_snack)
+            add(context.getString(R.string.digest_meals, join(p.meals.map { "${it.title} ${context.getString(slot[it.slot] ?: R.string.digest_for_dinner)}" })))
+        }
+        if (p.prep.isNotEmpty()) add(context.getString(R.string.digest_prep, join(p.prep)))
         val due = p.due.filter { it.title != p.main }.take(4).map { it.title }
         if (due.size == 1) add(context.getString(R.string.digest_task, due[0]))
         else if (due.isNotEmpty()) add(context.getString(R.string.digest_tasks, join(due)))

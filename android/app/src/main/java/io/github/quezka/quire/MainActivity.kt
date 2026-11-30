@@ -66,7 +66,7 @@ import io.github.quezka.quire.ui.WorkScreen
 import java.time.LocalDate
 
 /** Pages reached from the More tab. */
-enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS, PASSWORDS }
+enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS, PASSWORDS, MEALS }
 
 class MainActivity : ComponentActivity() {
     companion object {
@@ -216,6 +216,7 @@ private fun MorePages(container: Container, version: Int, page: Page?, open: (Pa
             Page.SETTINGS -> SettingsScreen(container, back)
             Page.IDEAS -> io.github.quezka.quire.ui.IdeasScreen(container, version, back)
             Page.PASSWORDS -> io.github.quezka.quire.ui.PasswordsScreen(container, back)
+            Page.MEALS -> io.github.quezka.quire.ui.MealsScreen(container, version, back)
         }
     }
 }
