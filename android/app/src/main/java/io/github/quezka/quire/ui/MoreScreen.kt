@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Class
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.MedicalServices
@@ -74,6 +75,7 @@ TopAppBar(title = { Text(stringResource(R.string.nav_more)) }, colors = TopAppBa
             MoreRow(Icons.Filled.WaterDrop, stringResource(R.string.nav_water), stringResource(R.string.water_hint)) { open(Page.WATER) }
             MoreRow(Icons.Filled.MedicalServices, stringResource(R.string.nav_medicine), stringResource(R.string.medicine_hint)) { open(Page.MEDICINE) }
             MoreRow(Icons.Filled.Lightbulb, stringResource(R.string.nav_ideas), stringResource(R.string.ideas_more_hint)) { open(Page.IDEAS) }
+            MoreRow(Icons.Filled.Key, stringResource(R.string.nav_passwords), stringResource(R.string.passwords_hint)) { open(Page.PASSWORDS) }
             MoreRow(Icons.Filled.Class, stringResource(R.string.nav_courses), stringResource(R.string.courses_hint)) { open(Page.COURSES) }
             MoreRow(Icons.Filled.Settings, stringResource(R.string.nav_settings), stringResource(R.string.settings_hint)) { open(Page.SETTINGS) }
         }

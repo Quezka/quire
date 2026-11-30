@@ -57,6 +57,8 @@ class Container(
     val medicines = io.github.quezka.quire.notify.MedicineManager(repository, settings, notifier)
     val sleepNudge = SleepManager(repository, settings, notifier)
     val hub = io.github.quezka.quire.notify.Hub(context, settings)
+    /** passwords: this phone only; noBackupFilesDir = never in android backup */
+    val vault = io.github.quezka.quire.vault.Vault(java.io.File(context.noBackupFilesDir, "quire.vault"))
     val assistant = io.github.quezka.quire.notify.AssistantManager(repository, settings, notifier, hub, water)
     val school = SchoolSync(Classeviva(), repository, RegisterStore(settings), settings, KeystoreBox())
     val updater = Updater(context)

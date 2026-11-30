@@ -66,7 +66,7 @@ import io.github.quezka.quire.ui.WorkScreen
 import java.time.LocalDate
 
 /** Pages reached from the More tab. */
-enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS }
+enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS, PASSWORDS }
 
 class MainActivity : ComponentActivity() {
     companion object {
@@ -183,13 +183,19 @@ class MainActivity : ComponentActivity() {
         noteRequested = intent.getStringExtra("note")
     }
 
+    override fun onStop() {
+        super.onStop()
+        container.vault.lock() // app out of sight: vault locked
+    }
+
     override fun onResume() {
         super.onResume()
         container.quiet.update()  // an alarm the phone swallowed is put right as soon as you look
         container.sync.syncNow() // pick up what changed on the computer
         container.focus.tick(announce = false)
         container.reminders.plan()
-        container.hub.keepListening() // listener dropped by the system -> bind again
+        container.hub.keepListening()
+        container.vault.lockIfIdle() // listener dropped by the system -> bind again
     }
 }
 
@@ -209,6 +215,7 @@ private fun MorePages(container: Container, version: Int, page: Page?, open: (Pa
             Page.COURSES -> CoursesScreen(container.repository, version, back)
             Page.SETTINGS -> SettingsScreen(container, back)
             Page.IDEAS -> io.github.quezka.quire.ui.IdeasScreen(container, version, back)
+            Page.PASSWORDS -> io.github.quezka.quire.ui.PasswordsScreen(container, back)
         }
     }
 }
