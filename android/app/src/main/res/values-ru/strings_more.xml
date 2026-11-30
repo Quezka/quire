@@ -565,5 +565,23 @@
     <string name="plan_nothing">Нечего планировать: на этот день нет открытых задач или нет свободного времени.</string>
     <string name="plan_add">Добавить в день</string>
     <string name="plan_added">Добавлено в день.</string>
+    <string name="digest_intro_today">Вот твой день.</string>
+    <string name="digest_intro_tomorrow">Вот что будет завтра.</string>
+    <string name="digest_one">Всего одно дело: %2$s в %1$s.</string>
+    <string name="digest_first">Сначала, в %1$s: %2$s.</string>
+    <string name="digest_then">Потом в %1$s: %2$s.</string>
+    <string name="digest_last">И напоследок, в %1$s: %2$s.</string>
+    <string name="digest_at">%2$s в %1$s</string>
+    <string name="digest_and">%1$s и %2$s</string>
+    <string name="digest_tasks">Что нужно сделать: %1$s.</string>
+    <string name="digest_ideas">У тебя было несколько идей: %1$s.</string>
+    <string name="digest_bye_morning">Хорошего дня!</string>
+    <string name="digest_bye_evening">Спокойной ночи.</string>
+    <string name="water_drank_glass">+1 стакан</string>
+    <string name="water_tile">Вода</string>
+    <string name="water_tile_sub">%1$d / %2$d мл</string>
+    <string name="idea_copy">Копировать</string>
+    <string name="idea_copied">Скопировано.</string>
     <string name="quiet_this_event">Не беспокоить во время события</string>
     <string name="quiet_marked_only">Только события с меткой #quiet</string>
+</resources>

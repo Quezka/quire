@@ -4,6 +4,14 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.53.0] - 2026-11-30
+
+- **Water without opening Quire.** Desktop: "Drank a glass of water" in the tray menu, in the app icon's right-click menu (Linux), or `quire --water`. Phone: a Water quick-settings tile and a "+1 glass" button on the water reminder.
+- **The digest talks like a person**: "First, at 9:00: Maths. Then at 11:30: Dentist. And last…", with tasks, late ones and ideas in plain sentences, on both apps.
+- **Copy one idea** from its menu (desktop and phone).
+- **Do Not Disturb only for chosen events.** Switch "Do Not Disturb during this event" on an event (or write #quiet in it), and pick "Only events marked #quiet" in Settings. A marked event silences even when events in general don't.
+- Phone: the notification hub binds itself again when the system drops it, so other apps' notifications are held again.
+
 ## [0.52.0] - 2026-11-16
 
 - **Inbox instead of Day notes** on Today: ideas waiting for a decision (make one a task for today, or clear it, with Undo); on the phone also the notifications Quire held for you, with the full list one tap away.
