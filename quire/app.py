@@ -18,6 +18,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="open a throwaway database filled with sample data")
     parser.add_argument("--background", action="store_true",
                         help="start in the tray without opening the window (used at login)")
+    parser.add_argument("--water", action="store_true",
+                        help="log a glass of water (the running Quire does it; otherwise Quire starts in the tray)")
     parser.add_argument("--no-splash", action="store_true",
                         help="don't show the start-up splash screen (QUIRE_NO_SPLASH=1 does too)")
     args, qt_args = parser.parse_known_args(argv[1:])
@@ -31,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         path = args.db or data_dir() / "quire.db"
     # The splash goes up before the database is opened, so it covers the slow part of starting.
     app = splash = None
-    if not (args.background or args.no_splash or os.environ.get("QUIRE_NO_SPLASH")):
+    if not (args.background or args.water or args.no_splash or os.environ.get("QUIRE_NO_SPLASH")):
         from . import __version__
         from .presentation.i18n import _
         from .presentation.qt_app import create_application
@@ -61,6 +63,6 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         return run(services, [argv[0], *qt_args], background=args.background, app=app,
-                   splash=splash)
+                   splash=splash, water=args.water)
     finally:
         db.close()

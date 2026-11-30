@@ -72,6 +72,11 @@ class WaterService:
         self._logs.add(log)
         self._bus.publish(Topic.WATER)
 
+    def drink_glass(self) -> WaterOverview:
+        """One glass of the usual size, now (tray, `quire --water`, the desktop shortcut)."""
+        self.add(self.profile().glass_ml)
+        return self.overview()
+
     def undo_last(self, day: date | None = None) -> None:
         day = day or self._clock.today()
         entries = self._logs.between(day, day)
