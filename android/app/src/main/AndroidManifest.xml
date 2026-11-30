@@ -81,6 +81,17 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".capture.WaterTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_n_water"
+            android:label="@string/water_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- The QR scanner, in portrait like the rest of the app. -->
         <activity
             android:name="com.journeyapps.barcodescanner.CaptureActivity"

@@ -565,4 +565,7 @@
     <string name="plan_nothing">Нечего планировать: на этот день нет открытых задач или нет свободного времени.</string>
     <string name="plan_add">Добавить в день</string>
     <string name="plan_added">Добавлено в день.</string>
+    <string name="water_drank_glass">+1 стакан</string>
+    <string name="water_tile">Вода</string>
+    <string name="water_tile_sub">%1$d / %2$d мл</string>
 </resources>

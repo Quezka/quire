@@ -29,6 +29,12 @@ class WaterManager(
         plan()
     }
 
+    /** One glass of the usual size, now (tile, reminder button). Returns ml today. */
+    fun drinkGlass(): Int {
+        repo.addWater(profile().glass)
+        return drunkToday()
+    }
+
     fun drunkToday() = repo.waterOn(repo.today()).sumOf { it.ml }
 
     /** Show a nudge now if behind the pace and not just reminded; the next check is planned either way. */
