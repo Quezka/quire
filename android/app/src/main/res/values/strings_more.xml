@@ -545,15 +545,6 @@
     <string name="plan_nothing">Nothing to plan: no open tasks for this day, or no free time left.</string>
     <string name="plan_add">Add to my day</string>
     <string name="plan_added">Added to your day.</string>
-    <string name="digest_intro_today">Here\'s your day.</string>
-    <string name="digest_intro_tomorrow">Here\'s a look at tomorrow.</string>
-    <string name="digest_one">Just one thing: %2$s at %1$s.</string>
-    <string name="digest_first">First, at %1$s: %2$s.</string>
-    <string name="digest_then">Then at %1$s: %2$s.</string>
-    <string name="digest_last">And last, at %1$s: %2$s.</string>
-    <string name="digest_at">%2$s at %1$s</string>
-    <string name="digest_and">%1$s and %2$s</string>
-    <string name="digest_tasks">Things to get done: %1$s.</string>
-    <string name="digest_ideas">You had a few ideas: %1$s.</string>
-    <string name="digest_bye_morning">Have a good day!</string>
-    <string name="digest_bye_evening">Sleep well.</string>
+    <string name="idea_copy">Copy</string>
+    <string name="idea_copied">Copied.</string>
+</resources>
