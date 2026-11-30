@@ -503,3 +503,24 @@ class LoginItem(Protocol):
     def set_enabled(self, on: bool) -> None:
         """Raises OSError if the system refused."""
         ...
+
+
+class VaultFile(Protocol):
+    """Where the encrypted vault lives (a file beside the database; never synced)."""
+
+    def read(self) -> bytes | None: ...
+
+    def write(self, data: bytes) -> None: ...
+
+
+class VaultCrypto(Protocol):
+    """Key from the master password (slow on purpose) and authenticated encryption.
+    `open` raises ValueError when the key is wrong or the data was changed."""
+
+    def new_salt(self, size: int) -> bytes: ...
+
+    def derive(self, master: str, salt: bytes) -> bytes: ...
+
+    def seal(self, key: bytes, plain: bytes) -> bytes: ...
+
+    def open(self, key: bytes, sealed: bytes) -> bytes: ...

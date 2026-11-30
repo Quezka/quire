@@ -145,6 +145,18 @@ class MedicineWeek:
 
 
 @dataclass(frozen=True)
+class LoginRecord:
+    """A saved login from the vault (this device only)."""
+    id: str
+    title: str
+    username: str
+    password: str
+    url: str
+    notes: str
+    updated: str
+
+
+@dataclass(frozen=True)
 class IdeaRecord:
     id: int
     text: str

@@ -12,7 +12,7 @@ from .application.ports import (
 from .application.services import (
     CalendarService, DigestService, FocusService, IdeaService, MedicineService, QuietService, SleepService, WaterService, NoteService, PlannerService, ReminderService, SchoolRecordsService,
     SchoolSyncService, Services, StartupService, SyncService, TaskService, TimetableService,
-    UpdateService, WorkService,
+    UpdateService, VaultService, WorkService,
 )
 from .infrastructure.classeviva import ClassevivaRegister
 from .infrastructure.clock import SystemClock
@@ -31,6 +31,7 @@ from .infrastructure.repositories import (
 from .infrastructure.sqlite import SqliteDatabase
 from .infrastructure.sync_store import SqliteSyncStore
 from .infrastructure.updates import GitHubReleaseFeed, platform_installer
+from .infrastructure.vault import MemoryVaultFile, ScryptAesGcm, VaultFileOnDisk
 
 
 def build_services(db_path: str | Path, clock: Clock | None = None,
@@ -44,6 +45,7 @@ def build_services(db_path: str | Path, clock: Clock | None = None,
                    diagrams: DiagramEditor | None = None,
                    quiet: QuietSwitch | None = None,
                    calendar=None,
+                   vault=None,
                    ) -> tuple[Services, SqliteDatabase]:
     db = SqliteDatabase(db_path)
     clock = clock or SystemClock()
@@ -91,6 +93,8 @@ def build_services(db_path: str | Path, clock: Clock | None = None,
                                           __version__),
             installer or platform_installer(), settings, clock, __version__),
         startup=StartupService(login_item or platform_login_item(), settings),
+        vault=VaultService(vault or (MemoryVaultFile() if str(db_path) == ":memory:" else
+                                     VaultFileOnDisk(Path(db_path).with_suffix(".vault"))), ScryptAesGcm(), clock),
         storage=db,
         bus=bus,
     )

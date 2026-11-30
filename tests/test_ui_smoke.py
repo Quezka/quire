@@ -1290,3 +1290,27 @@ def test_plan_my_day_dialog_adds_only_ticked_blocks(app, window, services):
     dialog._accept()
     titles = [i.title for i in services.planner.day_agenda(day).items]
     assert kept in titles and dropped not in titles
+
+
+def test_password_vault_page(window, services, app):
+    page = window.passwords
+    assert page.pages.currentIndex() == 0 and page.master_again.isVisibleTo(page)
+    page.master.setText("a good master")
+    page.master_again.setText("a good master")
+    page._unlock_or_create()
+    assert services.vault.unlocked and page.pages.currentIndex() == 1
+    page._new()
+    page.f_title.setText("Bank")
+    page.f_user.setText("me")
+    page._generate()
+    page._save()
+    assert [x.title for x in services.vault.logins()] == ["Bank"]
+    page._copy(page.f_pass.text(), "copied")
+    page._clear_clipboard()
+    from PySide6.QtGui import QGuiApplication
+    assert QGuiApplication.clipboard().text() == ""
+    page.lock()
+    assert not services.vault.unlocked and page.pages.currentIndex() == 0
+    page.master.setText("not it at all")
+    page._unlock_or_create()
+    assert "Wrong" in page.lock_error.text() and not services.vault.unlocked

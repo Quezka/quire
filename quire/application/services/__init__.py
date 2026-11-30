@@ -22,6 +22,7 @@ from .sync import SyncResult, SyncService, SyncStatus
 from .tasks import TaskService
 from .timetable import TimetableService
 from .updates import AvailableUpdate, UpdateService
+from .vault import VaultService
 from .work import WorkService
 
 
@@ -48,6 +49,7 @@ class Services:
     sync: SyncService  # between your devices, through a cloud account
     updates: UpdateService  # new versions of Quire itself
     startup: StartupService  # background running and starting at login
+    vault: VaultService  # saved passwords, this device only
     storage: Storage
     bus: ChangeBus
 
