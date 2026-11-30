@@ -55,11 +55,11 @@ def test_it_paints_the_name_and_the_version(splash):
     assert not image.isNull() and image.width() > 600 and image.height() > 300
     assert splash.status == "Opening your data…"
     assert splash.version == "1.2.3"
-    # The card is dark, the progress bar amber: both really got drawn.
+    # The card is dark (app colour), the progress bar white: both really got drawn.
     centre = image.pixelColor(image.width() // 2, image.height() // 2)
     assert centre.lightness() < 120
     bar = image.pixelColor(60, image.height() - 28 - 3)
-    assert bar.red() > 200 and bar.blue() < 80
+    assert bar.lightness() > 230
 
 
 def test_the_bar_only_moves_forward_and_reaches_where_it_was_told(splash):
