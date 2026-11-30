@@ -385,6 +385,7 @@ private fun QuietPanel(container: Container) {
                 for ((label, value, set) in listOf(
                     Triple(R.string.for_classes, settings.classes) { v: Boolean -> settings.copy(classes = v) },
                     Triple(R.string.for_events, settings.events) { v: Boolean -> settings.copy(events = v) },
+                    Triple(R.string.quiet_marked_only, settings.markedOnly) { v: Boolean -> settings.copy(markedOnly = v) },
                     Triple(R.string.for_shifts, settings.shifts) { v: Boolean -> settings.copy(shifts = v) },
                 )) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(label), Modifier.weight(1f))

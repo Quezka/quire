@@ -229,7 +229,8 @@ fun EventEditor(repo: Repository, uid: String?, day: LocalDate, close: () -> Uni
     var date by remember { mutableStateOf(existing?.day ?: day) }
     var start by remember { mutableStateOf(existing?.start ?: 9 * 60) }
     var end by remember { mutableStateOf(existing?.end ?: 10 * 60) }
-    var details by remember { mutableStateOf(existing?.details.orEmpty()) }
+    var details by remember { mutableStateOf(io.github.quezka.quire.domain.Quiet.withMark(existing?.details.orEmpty(), false)) }
+    var quiet by remember { mutableStateOf(existing != null && io.github.quezka.quire.domain.Quiet.marked(existing.title, existing.details)) }
     var color by remember { mutableStateOf(existing?.color ?: "#8a8f98") }
     var moment by remember { mutableStateOf(existing?.isMilestone ?: milestone) }
     var allDay by remember { mutableStateOf(existing != null && existing.start == 0 && existing.end == MINUTES_PER_DAY) }
@@ -238,7 +239,8 @@ fun EventEditor(repo: Repository, uid: String?, day: LocalDate, close: () -> Uni
         onSave = {
             val from = if (allDay) 0 else if (moment) minOf(start, MINUTES_PER_DAY - MILESTONE_MINUTES) else start
             val until = if (allDay) MINUTES_PER_DAY else if (moment) from + MILESTONE_MINUTES else end
-            repo.saveEvent(Event(existing?.uid ?: Codec.newUid(), date, from, until, title, details, color)); close()
+            repo.saveEvent(Event(existing?.uid ?: Codec.newUid(), date, from, until, title,
+                io.github.quezka.quire.domain.Quiet.withMark(details, quiet), color)); close()
         },
         onDelete = existing?.let { { repo.deleteEvent(it.uid); close() } }) {
         OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(),
@@ -265,6 +267,10 @@ fun EventEditor(repo: Repository, uid: String?, day: LocalDate, close: () -> Uni
         ColorPicker(color) { color = it }
         OutlinedTextField(details, { details = it }, Modifier.fillMaxWidth().heightIn(min = 90.dp),
             label = { Text(stringResource(R.string.details)) })
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.quiet_this_event), Modifier.weight(1f))
+            Switch(quiet, { quiet = it })
+        }
     }
 }
 
