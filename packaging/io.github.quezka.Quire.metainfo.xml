@@ -53,6 +53,9 @@
 
   <!-- Newest first. Every released version needs an entry; tests enforce it. -->
   <releases>
+    <release version="0.54.0" date="2026-11-30">
+      <description><p>Panels can be resized by dragging the gap between them, and the sizes are remembered.</p></description>
+    </release>
     <release version="0.53.0" date="2026-11-30">
       <description>
         <p>Log a glass of water without opening Quire, a digest that talks like a person, copy one idea, Do Not Disturb only for chosen events, and the phone's notification hub keeps working.</p>

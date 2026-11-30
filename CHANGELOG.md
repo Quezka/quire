@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.54.0] - 2026-11-30
+
+- **Resizable panes:** the notes list, Today's side column and School's two columns can be dragged wider or narrower; Quire remembers the sizes.
+
 ## [0.53.0] - 2026-11-30
 
 - **Water without opening Quire.** Desktop: "Drank a glass of water" in the tray menu, in the app icon's right-click menu (Linux), or `quire --water`. Phone: a Water quick-settings tile and a "+1 glass" button on the water reminder.
