@@ -545,4 +545,6 @@
     <string name="plan_nothing">Niente da pianificare: nessuna attività aperta per questo giorno, o niente tempo libero.</string>
     <string name="plan_add">Aggiungi alla giornata</string>
     <string name="plan_added">Aggiunto alla giornata.</string>
+    <string name="idea_copy">Copia</string>
+    <string name="idea_copied">Copiata.</string>
 </resources>

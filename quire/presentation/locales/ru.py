@@ -1030,6 +1030,7 @@ MESSAGES = {
     'Make it a note': 'Сделать заметкой',
     'Make it a task': 'Сделать задачей',
     'Make it a task for today': 'Сделать задачей на сегодня',
+    'Copy this idea': 'Скопировать идею',
     'New idea…': 'Новая идея…',
     'Nothing matches. Try fewer words.': 'Ничего не нашлось. Попробуй меньше слов.',
     'Now a note.': 'Теперь это заметка.',

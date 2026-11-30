@@ -1028,6 +1028,7 @@ MESSAGES = {
     'Make it a note': 'Trasformala in nota',
     'Make it a task': 'Trasformala in attività',
     'Make it a task for today': 'Trasformala in attività per oggi',
+    'Copy this idea': 'Copia questa idea',
     'New idea…': 'Nuova idea…',
     'Nothing matches. Try fewer words.': 'Nessun risultato. Prova con meno parole.',
     'Now a note.': 'Ora è una nota.',

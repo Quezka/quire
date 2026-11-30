@@ -149,6 +149,12 @@ fun IdeasScreen(container: Container, version: Int, back: () -> Unit) {
                                 DropdownMenuItem({ Text(stringResource(R.string.idea_to_note)) }, {
                                     menu = false; repo.ideaToNote(idea.uid); say(context.getString(R.string.idea_now_note))
                                 })
+                                DropdownMenuItem({ Text(stringResource(R.string.idea_copy)) }, {
+                                    menu = false
+                                    context.getSystemService(android.content.ClipboardManager::class.java)
+                                        .setPrimaryClip(android.content.ClipData.newPlainText("idea", idea.text))
+                                    say(context.getString(R.string.idea_copied))
+                                })
                                 DropdownMenuItem({ Text(stringResource(R.string.delete)) }, {
                                     menu = false; repo.deleteIdea(idea.uid)
                                     say(context.getString(R.string.idea_deleted)) { repo.restoreIdea(idea) }

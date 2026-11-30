@@ -545,4 +545,6 @@
     <string name="plan_nothing">Nothing to plan: no open tasks for this day, or no free time left.</string>
     <string name="plan_add">Add to my day</string>
     <string name="plan_added">Added to your day.</string>
+    <string name="idea_copy">Copy</string>
+    <string name="idea_copied">Copied.</string>
 </resources>

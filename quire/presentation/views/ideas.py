@@ -165,6 +165,7 @@ class IdeasView(Page):
         task = menu.addAction(_("Make it a task"))
         note = menu.addAction(_("Make it a note"))
         menu.addSeparator()
+        copy = menu.addAction(_("Copy this idea"))
         edit = menu.addAction(_("Edit"))
         done = item.checkState() == Qt.Checked
         toggle = menu.addAction(_("Bring back") if done else _("Mark as done"))
@@ -180,6 +181,11 @@ class IdeasView(Page):
             elif chosen is note:
                 self.ideas.to_note(idea_id)
                 self._show_notice(_("Now a note."))
+            elif chosen is copy:
+                from PySide6.QtWidgets import QApplication
+                idea = next((r for r in self.ideas.ideas() if r.id == idea_id), None)
+                QApplication.clipboard().setText(idea.text if idea else item.text())
+                self._show_notice(_("Copied."))
             elif chosen is edit:
                 self._edit(item)
             elif chosen is toggle:
