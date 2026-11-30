@@ -457,13 +457,13 @@
     <string name="glance_free">Сейчас ничего не запланировано</string>
     <string name="glance_water">Вода %1$.1f из %2$.1f л</string>
     <string name="digest_button">Сводка: день одним взглядом</string>
-    <string name="digest_morning">Доброе утро: твой день</string>
-    <string name="digest_evening">Добрый вечер: завтра и идеи дня</string>
-    <string name="digest_free_today">Сегодня ничего не запланировано</string>
-    <string name="digest_free_tomorrow">Завтра ничего не запланировано</string>
-    <string name="digest_task">Сделать: %1$s</string>
-    <string name="digest_idea">Идея: %1$s</string>
-    <string name="digest_held">%1$s: %2$d ждут</string>
+    <string name="digest_morning">Доброе утро</string>
+    <string name="digest_evening">Добрый вечер</string>
+    <string name="digest_free_today">Сегодня ничего не запланировано: день твой.</string>
+    <string name="digest_free_tomorrow">Завтра ничего не запланировано: свободный день.</string>
+    <string name="digest_task">Не забудь: %1$s.</string>
+    <string name="digest_idea">У тебя была идея: %1$s.</string>
+    <string name="digest_held">%1$s: уведомлений отложено — %2$d.</string>
     <string name="nudge_title">Один маленький шаг</string>
     <string name="nudge_text">%1$s. Чтобы начать, хватит десяти минут.</string>
     <string name="nudge_start">Начать концентрацию</string>
@@ -486,10 +486,10 @@
     <string name="hub_rule_mute">Без звука</string>
     <string name="hub_apps">Приложения (нажми, чтобы изменить)</string>
     <plurals name="digest_overdue">
-        <item quantity="one">%d задача просрочена: начни с одной</item>
-        <item quantity="few">%d задачи просрочены: начни с одной</item>
-        <item quantity="many">%d задач просрочено: начни с одной</item>
-        <item quantity="other">%d задачи просрочено: начни с одной</item>
+        <item quantity="one">%d задача просрочена. Без паники: выбери одну и начни.</item>
+        <item quantity="few">%d задачи просрочены. Без паники: выбери одну и начни.</item>
+        <item quantity="many">%d задач просрочено. Без паники: выбери одну и начни.</item>
+        <item quantity="other">%d задачи просрочено. Без паники: выбери одну и начни.</item>
     </plurals>
     <string name="now_card_now">Сейчас</string>
     <string name="now_card_one_thing">Одно дело сейчас</string>
@@ -529,8 +529,8 @@
     <string name="plan_pick">Твоё главное дело</string>
     <string name="plan_other">Что-то другое…</string>
     <string name="plan_tomorrow">Спланировать завтра</string>
-    <string name="digest_main">★ Главное: %1$s</string>
-    <string name="digest_idea_back">Помнишь эту идею? %1$s</string>
+    <string name="digest_main">★ Главное: %1$s.</string>
+    <string name="digest_idea_back">Помнишь эту? %1$s</string>
     <string name="assistant_morning_at">Утро</string>
     <string name="assistant_evening_at">Вечер</string>
     <string name="assistant_nudge_at">Толчок</string>
@@ -546,9 +546,9 @@
     <string name="inbox_done">Готово</string>
     <string name="inbox_more_ideas">Ещё %1$d в «Идеях»</string>
     <string name="average_over_time">Средний балл со временем</string>
-    <string name="digest_all_day">Весь день: %1$s</string>
-    <string name="digest_more">…и ещё %1$d</string>
-    <string name="digest_routines">Рутины: %1$s</string>
+    <string name="digest_all_day">Весь день: %1$s.</string>
+    <string name="digest_more">И ещё кое-что после этого (%1$d).</string>
+    <string name="digest_routines">И привычные дела: %1$s.</string>
     <string name="notes_widget_name">Заметки Quire</string>
     <string name="notes_widget_description">Закреплённые и последние заметки; нажмите, чтобы открыть</string>
     <string name="notes_widget_title">Заметки</string>
@@ -565,4 +565,16 @@
     <string name="plan_nothing">Нечего планировать: на этот день нет открытых задач или нет свободного времени.</string>
     <string name="plan_add">Добавить в день</string>
     <string name="plan_added">Добавлено в день.</string>
+    <string name="digest_intro_today">Вот твой день.</string>
+    <string name="digest_intro_tomorrow">Вот что будет завтра.</string>
+    <string name="digest_one">Всего одно дело: %2$s в %1$s.</string>
+    <string name="digest_first">Сначала, в %1$s: %2$s.</string>
+    <string name="digest_then">Потом в %1$s: %2$s.</string>
+    <string name="digest_last">И напоследок, в %1$s: %2$s.</string>
+    <string name="digest_at">%2$s в %1$s</string>
+    <string name="digest_and">%1$s и %2$s</string>
+    <string name="digest_tasks">Что нужно сделать: %1$s.</string>
+    <string name="digest_ideas">У тебя было несколько идей: %1$s.</string>
+    <string name="digest_bye_morning">Хорошего дня!</string>
+    <string name="digest_bye_evening">Спокойной ночи.</string>
 </resources>

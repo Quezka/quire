@@ -10,24 +10,55 @@ from .i18n import _
 
 
 def title(d: Digest) -> str:
-    return _("Good morning: your day") if d.morning else _("Good evening: tomorrow and today's ideas")
+    return _("Good morning") if d.morning else _("Good evening")
+
+
+def _join(items: list[str]) -> str:
+    """"a", "a and b", "a, b and c" (spoken list)."""
+    if len(items) <= 1:
+        return "".join(items)
+    return _("{first} and {last}").format(first=", ".join(items[:-1]), last=items[-1])
 
 
 def lines(d: Digest) -> list[str]:
-    out = [_("All day: {title}").format(title=t) for t in d.all_day]
-    out += [f"{fmt_min(m)}  {t}" for m, t in d.items]
+    """The digest as short spoken sentences: read like someone telling you about your day."""
+    morning = d.morning
+    out = [_("Here's your day.") if morning else _("Here's a look at tomorrow.")]
+    timed = list(d.items)
+    if not timed and not d.all_day:
+        out.append(_("Nothing planned today: the day is yours.") if morning
+                   else _("Nothing planned tomorrow: a free day."))
+    for t in d.all_day:
+        out.append(_("All day long: {title}.").format(title=t))
+    if len(timed) == 1:
+        m, t = timed[0]
+        out.append(_("Just one thing: {title} at {time}.").format(title=t, time=fmt_min(m)))
+    elif timed:
+        out.append(_("First, at {time}: {title}.").format(time=fmt_min(timed[0][0]), title=timed[0][1]))
+        for m, t in timed[1:-1]:
+            out.append(_("Then at {time}: {title}.").format(time=fmt_min(m), title=t))
+        m, t = timed[-1]
+        out.append(_("And last, at {time}: {title}.").format(time=fmt_min(m), title=t))
     if d.more:
-        out.append(_("…and {n} more").format(n=d.more))
-    if not out:
-        out = [_("Nothing planned today") if d.morning else _("Nothing planned tomorrow")]
+        out.append(_("Plus {n} more after that.").format(n=d.more))
     if d.routines:
-        out.append(_("Routines: {list}").format(list=" · ".join(f"{fmt_min(m)} {t}" for m, t in d.routines)))
-    out += [_("To do: {task}").format(task=t) for t in d.due]
-    if d.overdue:
-        out.append(_("{n} late: just start one").format(n=d.overdue))
-    out += [_("Idea: {idea}").format(idea=i) for i in d.ideas]
+        out.append(_("Your usual routines too: {list}.").format(
+            list=_join([_("{title} at {time}").format(title=t, time=fmt_min(m)) for m, t in d.routines])))
+    if len(d.due) == 1:
+        out.append(_("Don't forget: {task}.").format(task=d.due[0]))
+    elif d.due:
+        out.append(_("Things to get done: {list}.").format(list=_join(list(d.due))))
+    if d.overdue == 1:
+        out.append(_("One task is running late. Just start it, even for five minutes."))
+    elif d.overdue:
+        out.append(_("{n} tasks are running late. No pressure: pick one and just start.").format(n=d.overdue))
+    if len(d.ideas) == 1:
+        out.append(_("You had an idea: {idea}.").format(idea=d.ideas[0]))
+    elif d.ideas:
+        out.append(_("You had a few ideas: {list}.").format(list=_join(list(d.ideas))))
     if d.idea_back:
-        out.append(_("Remember this idea? {idea}").format(idea=d.idea_back))
+        out.append(_("Remember this one? {idea}").format(idea=d.idea_back))
+    out.append(_("Have a good day!") if morning else _("Sleep well."))
     return out
 
 

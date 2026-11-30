@@ -441,13 +441,13 @@
     <string name="glance_free">Niente in programma adesso</string>
     <string name="glance_water">Acqua %1$.1f di %2$.1f L</string>
     <string name="digest_button">Riepilogo: la giornata a colpo d\'occhio</string>
-    <string name="digest_morning">Buongiorno: la tua giornata</string>
-    <string name="digest_evening">Buonasera: domani e le idee di oggi</string>
-    <string name="digest_free_today">Niente in programma oggi</string>
-    <string name="digest_free_tomorrow">Niente in programma domani</string>
-    <string name="digest_task">Da fare: %1$s</string>
-    <string name="digest_idea">Idea: %1$s</string>
-    <string name="digest_held">%1$s: %2$d in attesa</string>
+    <string name="digest_morning">Buongiorno</string>
+    <string name="digest_evening">Buonasera</string>
+    <string name="digest_free_today">Niente in programma oggi: la giornata è tua.</string>
+    <string name="digest_free_tomorrow">Niente in programma domani: giornata libera.</string>
+    <string name="digest_task">Non dimenticare: %1$s.</string>
+    <string name="digest_idea">Hai avuto un\'idea: %1$s.</string>
+    <string name="digest_held">%1$s: %2$d notifiche tenute da parte.</string>
     <string name="nudge_title">Un piccolo passo</string>
     <string name="nudge_text">%1$s. Bastano dieci minuti per iniziare.</string>
     <string name="nudge_start">Inizia a concentrarti</string>
@@ -470,8 +470,8 @@
     <string name="hub_rule_mute">Silenziate</string>
     <string name="hub_apps">App (tocca per cambiare)</string>
     <plurals name="digest_overdue">
-        <item quantity="one">%d compito in ritardo: inizia da uno</item>
-        <item quantity="other">%d compiti in ritardo: inizia da uno</item>
+        <item quantity="one">Un\'attività è in ritardo. Inizia, anche solo per cinque minuti.</item>
+        <item quantity="other">%d attività sono in ritardo. Niente ansia: scegline una e inizia.</item>
     </plurals>
     <string name="now_card_now">Adesso</string>
     <string name="now_card_one_thing">L\'unica cosa adesso</string>
@@ -509,8 +509,8 @@
     <string name="plan_pick">La tua cosa principale</string>
     <string name="plan_other">Altro…</string>
     <string name="plan_tomorrow">Pianifica domani</string>
-    <string name="digest_main">★ Cosa principale: %1$s</string>
-    <string name="digest_idea_back">Ricordi quest\'idea? %1$s</string>
+    <string name="digest_main">★ La cosa principale: %1$s.</string>
+    <string name="digest_idea_back">Ti ricordi questa? %1$s</string>
     <string name="assistant_morning_at">Mattina</string>
     <string name="assistant_evening_at">Sera</string>
     <string name="assistant_nudge_at">Spinta</string>
@@ -526,9 +526,9 @@
     <string name="inbox_done">Fatto</string>
     <string name="inbox_more_ideas">Altre %1$d in Idee</string>
     <string name="average_over_time">Media nel tempo</string>
-    <string name="digest_all_day">Tutto il giorno: %1$s</string>
-    <string name="digest_more">…e altri %1$d</string>
-    <string name="digest_routines">Routine: %1$s</string>
+    <string name="digest_all_day">Tutto il giorno: %1$s.</string>
+    <string name="digest_more">E altre %1$d cose dopo.</string>
+    <string name="digest_routines">Ci sono anche le solite abitudini: %1$s.</string>
     <string name="notes_widget_name">Note di Quire</string>
     <string name="notes_widget_description">Note fissate e recenti; tocca per aprirne una</string>
     <string name="notes_widget_title">Note</string>
@@ -545,4 +545,16 @@
     <string name="plan_nothing">Niente da pianificare: nessuna attività aperta per questo giorno, o niente tempo libero.</string>
     <string name="plan_add">Aggiungi alla giornata</string>
     <string name="plan_added">Aggiunto alla giornata.</string>
+    <string name="digest_intro_today">Ecco la tua giornata.</string>
+    <string name="digest_intro_tomorrow">Ecco com\'è domani.</string>
+    <string name="digest_one">Solo una cosa: %2$s alle %1$s.</string>
+    <string name="digest_first">Per prima cosa, alle %1$s: %2$s.</string>
+    <string name="digest_then">Poi alle %1$s: %2$s.</string>
+    <string name="digest_last">E per finire, alle %1$s: %2$s.</string>
+    <string name="digest_at">%2$s alle %1$s</string>
+    <string name="digest_and">%1$s e %2$s</string>
+    <string name="digest_tasks">Cose da fare: %1$s.</string>
+    <string name="digest_ideas">Hai avuto qualche idea: %1$s.</string>
+    <string name="digest_bye_morning">Buona giornata!</string>
+    <string name="digest_bye_evening">Dormi bene.</string>
 </resources>

@@ -416,4 +416,5 @@ def test_the_digest_keeps_every_event_and_folds_routines_into_one_line(focus_env
     assert [t for _m, t in d.items] == [f"Event {h}" for h in range(8, 18)]
     assert [t for _m, t in d.routines] == ["Wake up", "Shower", "Lunch", "Dinner"] and d.all_day == ("Trip",)
     text = lines(d)
-    assert sum("Routines" in line for line in text) == 1 and any("Trip" in line for line in text)
+    assert sum("routines" in line for line in text) == 1 and any("Trip" in line for line in text)
+    assert text[1].startswith("All day long") and "First, at 08:00: Event 8." in text and "And last, at 17:00: Event 17." in text
