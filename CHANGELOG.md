@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.56.0] - 2026-11-30
+
+- **Meals.** Plan the week's breakfasts, lunches, dinners and snacks (desktop: a Meals page; phone: More › Meals). Mark a meal to **cook ahead** on an earlier day: Meal prep lists what to cook when, and the morning digest says it. The **shopping list** gathers every meal's ingredients for the week (ticks stay on each device). "Plan next week the same" copies the week. Meals sync between your devices (needs this version on all of them).
+
 ## [0.55.0] - 2026-11-30
 
 - **Passwords.** A password vault on each device, locked with a master password and encrypted (desktop: scrypt + AES-256-GCM; phone: PBKDF2 + AES-256-GCM). It is **never synced**: each device keeps its own, and nobody can recover a forgotten master password. Generate strong passwords, copy them (the clipboard clears after 30 seconds), search. It locks after 5 idle minutes and when the window closes (desktop) or Quire leaves the screen (phone); no screenshots of it on the phone.
