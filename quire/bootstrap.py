@@ -12,7 +12,7 @@ from .application.ports import (
 from .application.services import (
     CalendarService, DigestService, FocusService, IdeaService, MedicineService, QuietService, SleepService, WaterService, NoteService, PlannerService, ReminderService, SchoolRecordsService,
     SchoolSyncService, Services, StartupService, SyncService, TaskService, TimetableService,
-    UpdateService, VaultService, WorkService,
+    MealService, UpdateService, VaultService, WorkService,
 )
 from .infrastructure.classeviva import ClassevivaRegister
 from .infrastructure.clock import SystemClock
@@ -27,6 +27,7 @@ from .infrastructure.repositories import (
     SqliteJournalRepository,
     SqliteImageRepository, SqliteKeyValueStore, SqliteNotebookRepository, SqliteNoteRepository, SqliteSchoolRecordRepository,
     SqliteShiftRepository, SqliteTaskRepository,
+    SqliteMealRepository,
 )
 from .infrastructure.sqlite import SqliteDatabase
 from .infrastructure.sync_store import SqliteSyncStore
@@ -67,6 +68,7 @@ def build_services(db_path: str | Path, clock: Clock | None = None,
     tasks_service = TaskService(tasks, courses, clock, bus)
     notes_service = NoteService(notes, courses, clock, bus, images, diagrams or LigatureApp(), notebooks)
     ideas = IdeaService(SqliteIdeaRepository(db), clock, bus, tasks_service, notes_service, settings)
+    meals = MealService(SqliteMealRepository(db), clock, bus)
     services = Services(
         timetable=TimetableService(courses, bus),
         planner=planner,
@@ -82,7 +84,7 @@ def build_services(db_path: str | Path, clock: Clock | None = None,
         water=WaterService(SqliteWaterRepository(db), settings, clock, bus),
         medicine=MedicineService(SqliteMedicineRepository(db), clock, bus),
         ideas=ideas,
-        digest=DigestService(planner, tasks_service, ideas, settings, clock),
+        digest=DigestService(planner, tasks_service, ideas, settings, clock, meals),
         calendar=CalendarService(planner, tasks_service, calendar or platform_calendar(), settings, clock),
         quiet=QuietService(planner, settings, clock, quiet or platform_quiet()),
         reminders=ReminderService(planner, settings, clock),
@@ -93,6 +95,7 @@ def build_services(db_path: str | Path, clock: Clock | None = None,
                                           __version__),
             installer or platform_installer(), settings, clock, __version__),
         startup=StartupService(login_item or platform_login_item(), settings),
+        meals=meals,
         vault=VaultService(vault or (MemoryVaultFile() if str(db_path) == ":memory:" else
                                      VaultFileOnDisk(Path(db_path).with_suffix(".vault"))), ScryptAesGcm(), clock),
         storage=db,

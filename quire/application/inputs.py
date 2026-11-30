@@ -142,3 +142,12 @@ class ShiftInput:
     end: int  # at or before `start` means the next day
     break_minutes: int = 0
     notes: str = ""
+
+
+@dataclass(frozen=True)
+class MealInput:
+    day: date
+    slot: str
+    title: str
+    ingredients: str = ""
+    prep_day: date | None = None

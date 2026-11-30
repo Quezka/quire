@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 import json
 
 from ..domain.ideas import Idea
+from ..domain.meals import Meal
 from ..domain.medicine import DoseLog, Medicine
 from ..domain import (
     Absence, AbsenceKind, Book, ClassSlot, Course, DocumentKind, Event, FocusSession, Grade, Job,
@@ -386,6 +387,39 @@ class SqliteIdeaRepository(_Repo):
 
     def delete(self, idea_id) -> None:
         self._write("DELETE FROM ideas WHERE id = ?", idea_id)
+
+
+class SqliteMealRepository(_Repo):
+    @staticmethod
+    def _meal(r) -> Meal:
+        return Meal(date.fromisoformat(r["day"]), r["slot"], r["title"], r["ingredients"],
+                    date.fromisoformat(r["prep_day"]) if r["prep_day"] else None, r["id"])
+
+    def between(self, first, last):
+        return [self._meal(r) for r in self._all(
+            "SELECT * FROM meals WHERE day BETWEEN ? AND ? ORDER BY day, slot, id", first.isoformat(), last.isoformat())]
+
+    def prep_between(self, first, last):
+        return [self._meal(r) for r in self._all(
+            "SELECT * FROM meals WHERE prep_day BETWEEN ? AND ? ORDER BY prep_day, day, id",
+            first.isoformat(), last.isoformat())]
+
+    def get(self, meal_id):
+        row = self._one("SELECT * FROM meals WHERE id = ?", meal_id)
+        return self._meal(row) if row else None
+
+    def add(self, meal: Meal) -> int:
+        return self._write("INSERT INTO meals (day, slot, title, ingredients, prep_day) VALUES (?, ?, ?, ?, ?)",
+                           meal.day.isoformat(), meal.slot, meal.title, meal.ingredients,
+                           meal.prep_day.isoformat() if meal.prep_day else None)
+
+    def update(self, meal: Meal) -> None:
+        self._write("UPDATE meals SET day = ?, slot = ?, title = ?, ingredients = ?, prep_day = ? WHERE id = ?",
+                    meal.day.isoformat(), meal.slot, meal.title, meal.ingredients,
+                    meal.prep_day.isoformat() if meal.prep_day else None, meal.id)
+
+    def delete(self, meal_id) -> None:
+        self._write("DELETE FROM meals WHERE id = ?", meal_id)
 
 
 class SqliteWaterRepository(_Repo):

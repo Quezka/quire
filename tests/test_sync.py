@@ -715,3 +715,14 @@ def test_a_routine_length_reaches_the_other_device(pair):
     assert shower.minutes == 20
     item = next(i for i in b.planner.day_agenda(TODAY).items if i.title == "Shower")
     assert (item.time.start, item.time.end) == (7 * 60, 7 * 60 + 20)
+
+
+def test_meals_reach_the_other_device(pair):
+    from datetime import date
+    from quire.application.inputs import MealInput
+    a, b = pair
+    a.meals.save(None, MealInput(date(2026, 12, 2), "dinner", "Risotto", "rice\nparmesan", date(2026, 12, 1)))
+    a.sync.sync()
+    b.sync.sync()
+    [m] = b.meals.week(date(2026, 11, 30))
+    assert (m.title, m.slot, m.ingredients, m.prep_day) == ("Risotto", "dinner", "rice\nparmesan", date(2026, 12, 1))

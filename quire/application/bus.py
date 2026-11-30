@@ -18,6 +18,7 @@ class Topic(Enum):
     SLEEP = "sleep"
     WATER = "water"
     MEDICINE = "medicine"
+    MEALS = "meals"
 
 
 Listener = Callable[[Topic], None]

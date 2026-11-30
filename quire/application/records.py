@@ -145,6 +145,16 @@ class MedicineWeek:
 
 
 @dataclass(frozen=True)
+class MealRecord:
+    id: int
+    day: date
+    slot: str  # breakfast | lunch | dinner | snack
+    title: str
+    ingredients: str
+    prep_day: date | None
+
+
+@dataclass(frozen=True)
 class LoginRecord:
     """A saved login from the vault (this device only)."""
     id: str

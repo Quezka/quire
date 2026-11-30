@@ -56,6 +56,7 @@ SYNCED = (
     Synced("medicine", "medicines", RANDOM_UID),
     Synced("dose", "medicine_doses", RANDOM_UID),  # after its medicine
     Synced("idea", "ideas", RANDOM_UID),
+    Synced("meal", "meals", RANDOM_UID),  # 0.56, schema v22
 )
 BY_KIND = {s.kind: s for s in SYNCED}
 ORDER = {s.kind: i for i, s in enumerate(SYNCED)}
@@ -219,6 +220,9 @@ class SqliteSyncStore:
                     "taken": bool(r["taken"]), "at": r["at_min"]}
         if kind == "idea":
             return {"text": r["text"], "created": r["created"], "done": bool(r["done"])}
+        if kind == "meal":
+            return {"day": r["day"], "slot": r["slot"], "title": r["title"], "ingredients": r["ingredients"],
+                    "prep": r["prep_day"]}
         if kind == "sleep_state":
             return {"since": r["since"]}
         if kind == "sleep":
@@ -340,6 +344,9 @@ class SqliteSyncStore:
                       "taken": int(d.get("taken", True)), "at_min": d.get("at", 0)}
         elif s.kind == "idea":
             values = {"text": d["text"], "created": d["created"], "done": int(bool(d.get("done", False)))}
+        elif s.kind == "meal":
+            values = {"day": d["day"], "slot": d.get("slot", "dinner"), "title": d["title"],
+                      "ingredients": d.get("ingredients", ""), "prep_day": d.get("prep")}
         elif s.kind == "sleep_state":
             values = {"id": 1, "since": d.get("since")}
         elif s.kind == "sleep":

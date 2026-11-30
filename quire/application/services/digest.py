@@ -19,6 +19,8 @@ class Digest:
     routines: tuple[tuple[int, str], ...] = ()  # folded into one line <- were filling the slots, events dropped
     all_day: tuple[str, ...] = ()
     more: int = 0  # timed items past MAX_ITEMS
+    meals: tuple[tuple[str, str], ...] = ()  # (slot, title) planned for the day it's about
+    prep: tuple[str, ...] = ()  # meals to cook ahead on that day
 
 
 class DigestService:
@@ -30,8 +32,8 @@ class DigestService:
     MAX_ITEMS = 12  # classes, events, shifts: all of a normal day
     SWITCH_HOUR = 15  # by-hand digest: today's before, tomorrow's after (same as the phone)
 
-    def __init__(self, planner, tasks, ideas, settings: KeyValueStore, clock: Clock):
-        self._planner, self._tasks, self._ideas = planner, tasks, ideas
+    def __init__(self, planner, tasks, ideas, settings: KeyValueStore, clock: Clock, meals=None):
+        self._planner, self._tasks, self._ideas, self._meals = planner, tasks, ideas, meals
         self._settings, self._clock = settings, clock
 
     def enabled(self) -> bool:
@@ -73,5 +75,7 @@ class DigestService:
         since = today - timedelta(days=1) if morning else today
         ideas = tuple(i.text for i in self._ideas.caught_between(since, today) if not i.done)[:5]
         back = self._ideas.resurfaced(mark=mark)
+        meals = tuple((m.slot, m.title) for m in self._meals.on(day)) if self._meals else ()
+        prep = tuple(m.title for m in self._meals.prep_on(day)) if self._meals else ()
         return Digest(morning, items, due, overdue, ideas, back.text.splitlines()[0] if back else "",
-                      routines, all_day, max(0, len(timed) - self.MAX_ITEMS))
+                      routines, all_day, max(0, len(timed) - self.MAX_ITEMS), meals, prep)

@@ -44,6 +44,11 @@ def lines(d: Digest) -> list[str]:
     if d.routines:
         out.append(_("Your usual routines too: {list}.").format(
             list=_join([_("{title} at {time}").format(title=t, time=fmt_min(m)) for m, t in d.routines])))
+    if d.meals:
+        slot = {"breakfast": _("for breakfast"), "lunch": _("for lunch"), "dinner": _("for dinner"), "snack": _("as a snack")}
+        out.append(_("To eat: {list}.").format(list=_join([f"{t} {slot.get(s, '')}".strip() for s, t in d.meals])))
+    if d.prep:
+        out.append(_("Cook ahead today: {list}.").format(list=_join(list(d.prep))))
     if len(d.due) == 1:
         out.append(_("Don't forget: {task}.").format(task=d.due[0]))
     elif d.due:

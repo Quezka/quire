@@ -23,6 +23,7 @@ from .tasks import TaskService
 from .timetable import TimetableService
 from .updates import AvailableUpdate, UpdateService
 from .vault import VaultService
+from .meals import MealService
 from .work import WorkService
 
 
@@ -50,6 +51,7 @@ class Services:
     updates: UpdateService  # new versions of Quire itself
     startup: StartupService  # background running and starting at login
     vault: VaultService  # saved passwords, this device only
+    meals: MealService  # meal plan, prep and shopping list (synced)
     storage: Storage
     bus: ChangeBus
 

@@ -93,7 +93,7 @@ class MainWindow(QMainWindow):
     PAGES = [("today", N_("Today")), ("week", N_("Week")), ("coursework", N_("Coursework")),
              ("notes", N_("Notes")), ("school", N_("School")), ("briefcase", N_("Work")),
              ("timer", N_("Focus")), ("pill", N_("Health")), ("star", N_("Ideas")),
-             ("key", N_("Passwords"))]
+             ("meal", N_("Meals")), ("key", N_("Passwords"))]
 
     def __init__(self, services: Services, tray=None):
         super().__init__()
@@ -120,7 +120,9 @@ class MainWindow(QMainWindow):
         self.water = WaterView(services, relay)
         self.medicine = MedicineView(services, relay)
         self.ideas = IdeasView(services, relay)
+        from .views.meals import MealsView
         from .views.passwords import PasswordsView
+        self.meals = MealsView(services, relay)
         self.passwords = PasswordsView(services, relay)
 
         self.health = HealthView(self.sleep, self.water, self.medicine)
@@ -128,7 +130,7 @@ class MainWindow(QMainWindow):
         self.stack = PageStack()  # split screen: page scrolls, window stays narrow
         for i, (page, (icon_name, label)) in enumerate(zip(
                 [self.today, self.week, self.coursework, self.notes, self.school, self.work,
-                 self.focus, self.health, self.ideas, self.passwords],
+                 self.focus, self.health, self.ideas, self.meals, self.passwords],
                 self.PAGES)):
             self.stack.addWidget(page)
             self.sidebar.add_page(icon_name, _(label), f"Ctrl+{i + 1}" if i < 9 else "")

@@ -4,7 +4,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-SCHEMA_VERSION = 21
+SCHEMA_VERSION = 22
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS courses (
@@ -110,6 +110,15 @@ CREATE TABLE IF NOT EXISTS medicine_doses (
     at_min      INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_dose_day ON medicine_doses(day);
+CREATE TABLE IF NOT EXISTS meals (
+    id          INTEGER PRIMARY KEY,
+    day         TEXT NOT NULL,
+    slot        TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    ingredients TEXT NOT NULL DEFAULT '',
+    prep_day    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_meals_day ON meals(day);
 CREATE TABLE IF NOT EXISTS ideas (
     id      INTEGER PRIMARY KEY,
     text    TEXT NOT NULL,
@@ -258,6 +267,7 @@ class SqliteDatabase:
                           " ON tasks(external_id) WHERE external_id IS NOT NULL")
         # v20: ideas (table made by SCHEMA); money no longer used (its table stays).
         # v21: routines last a while (0 = a moment); sleep_state (table made by SCHEMA).
+        # v22: meals (table made by SCHEMA).
         self._add_column("routines", "minutes", "INTEGER NOT NULL DEFAULT 0")
         # v9: change tracking for sync between devices (ids, timestamps, tombstones).
         from .sync_store import install
