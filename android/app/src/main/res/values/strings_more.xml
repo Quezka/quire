@@ -545,4 +545,7 @@
     <string name="plan_nothing">Nothing to plan: no open tasks for this day, or no free time left.</string>
     <string name="plan_add">Add to my day</string>
     <string name="plan_added">Added to your day.</string>
+    <string name="water_drank_glass">+1 glass</string>
+    <string name="water_tile">Water</string>
+    <string name="water_tile_sub">%1$d / %2$d ml</string>
 </resources>

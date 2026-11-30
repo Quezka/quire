@@ -102,6 +102,7 @@ class MainWindow(QMainWindow):
         if tray is not None:
             tray.show_requested.connect(self.bring_back)
             tray.idea_requested.connect(self.new_idea)
+            tray.water_requested.connect(self.drink_glass)
             tray.quit_requested.connect(self.quit_app)
         self.setWindowTitle(_("Quire"))
         clamp_window(self, 1240, 800, 980, 620)
@@ -187,6 +188,14 @@ class MainWindow(QMainWindow):
         self.bring_back()
         self.show_page(self.stack.indexOf(self.ideas))
         self.ideas.focus_entry()
+
+    def drink_glass(self):
+        """Tray, desktop shortcut or `quire --water`: log a glass without opening the window."""
+        from .notify import notify
+        seen = self.services.water.drink_glass()
+        text = (_("{drunk} of {goal} ml today").format(drunk=seen.drunk, goal=seen.goal) if seen.goal
+                else _("{drunk} ml today").format(drunk=seen.drunk))
+        notify(_("Glass of water logged"), text)
 
     def show_view(self, view):
         """Show a page, also one inside Health (sleep / water / medicine)."""

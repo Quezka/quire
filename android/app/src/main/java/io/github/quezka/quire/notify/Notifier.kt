@@ -51,6 +51,7 @@ class Notifier(private val context: Context) {
         const val ACTION_SLEEP = "io.github.quezka.quire.SLEEP"
         const val ACTION_DIGEST = "io.github.quezka.quire.DIGEST"
         const val ACTION_IDEA = "io.github.quezka.quire.IDEA"
+        const val ACTION_DRINK = "io.github.quezka.quire.DRINK"
         const val ACTION_SNOOZE = "io.github.quezka.quire.SNOOZE"
         const val ACTION_TASK_DONE = "io.github.quezka.quire.TASK_DONE"
         const val ACTION_DISMISS = "io.github.quezka.quire.DISMISS"
@@ -300,7 +301,18 @@ class Notifier(private val context: Context) {
             .setSmallIcon(R.drawable.ic_n_water).setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentTitle(context.getString(R.string.water_reminder_title))
             .setContentText(context.getString(R.string.water_reminder_text, drunk, goal))
+            .addAction(R.drawable.ic_n_water, context.getString(R.string.water_drank_glass), PendingIntent.getBroadcast(
+                context, ACTION_DRINK.hashCode(), Intent(context, AlarmReceiver::class.java).setAction(ACTION_DRINK),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             .setContentIntent(openApp(0)).setAutoCancel(true))
+    }
+
+    fun cancelWater() = NotificationManagerCompat.from(context).cancel(WATER_ID)
+
+    /** Short confirmation after logging a glass without opening the app. */
+    fun drankToast(drunk: Int, goal: Int) {
+        android.widget.Toast.makeText(context, context.getString(R.string.water_reminder_text, drunk, goal),
+            android.widget.Toast.LENGTH_SHORT).show()
     }
 
     fun medicine(name: String, dose: String, planned: Int) {
@@ -373,6 +385,11 @@ class AlarmReceiver : BroadcastReceiver() {
             }
             Notifier.ACTION_DISMISS ->
                 androidx.core.app.NotificationManagerCompat.from(context).cancel(intent.getIntExtra("id", 0))
+            Notifier.ACTION_DRINK -> {
+                val drunk = container.water.drinkGlass()
+                container.notifier.cancelWater()
+                container.notifier.drankToast(drunk, container.water.profile().reminderGoal)
+            }
             Notifier.ACTION_IDEA -> {
                 val text = androidx.core.app.RemoteInput.getResultsFromIntent(intent)?.getCharSequence(Notifier.KEY_IDEA)
                 if (!text.isNullOrBlank()) container.repository.addIdea(text.toString())

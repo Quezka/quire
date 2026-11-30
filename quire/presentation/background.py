@@ -25,18 +25,19 @@ class SingleInstance(QObject):
     """The first Quire listens; later ones ask it to show its window, then exit."""
 
     activated = Signal()
+    water_requested = Signal()  # `quire --water` while this one runs
 
     def __init__(self, name: str, parent=None):
         super().__init__(parent)
         self.name = name
         self.server: QLocalServer | None = None
 
-    def already_running(self) -> bool:
-        """True if another Quire answered (and was asked to show itself)."""
+    def already_running(self, command: bytes = b"show") -> bool:
+        """True if another Quire answered (and was asked to show itself, or to run `command`)."""
         socket = QLocalSocket()
         socket.connectToServer(self.name)
         if socket.waitForConnected(300):
-            socket.write(b"show\n")
+            socket.write(command + b"\n")
             socket.waitForBytesWritten(300)
             socket.disconnectFromServer()
             return True
@@ -65,9 +66,15 @@ class SingleInstance(QObject):
     def _connection(self):
         while self.server.hasPendingConnections():
             connection = self.server.nextPendingConnection()
-            connection.readyRead.connect(
-                lambda c=connection: (c.readAll(), self.activated.emit()))
+            connection.readyRead.connect(lambda c=connection: self._command(bytes(c.readAll())))
             connection.disconnected.connect(connection.deleteLater)
+
+
+    def _command(self, data: bytes) -> None:
+        if data.strip() == b"water":
+            self.water_requested.emit()
+        else:
+            self.activated.emit()
 
 
 class Tray(QObject):
@@ -76,6 +83,7 @@ class Tray(QObject):
     show_requested = Signal()
     quit_requested = Signal()
     idea_requested = Signal()
+    water_requested = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -86,10 +94,13 @@ class Tray(QObject):
         open_action.triggered.connect(self.show_requested)
         idea_action = QAction(_("New idea…"), menu)
         idea_action.triggered.connect(self.idea_requested)
+        water_action = QAction(_("Drank a glass of water"), menu)
+        water_action.triggered.connect(self.water_requested)
         quit_action = QAction(_("Quit Quire"), menu)
         quit_action.triggered.connect(self.quit_requested)
         menu.addAction(open_action)
         menu.addAction(idea_action)
+        menu.addAction(water_action)
         menu.addSeparator()
         menu.addAction(quit_action)
         self._menu = menu

@@ -8,3 +8,10 @@ Icon=io.github.quezka.Quire
 Terminal=false
 Categories=Office;Calendar;
 Keywords=notes;planner;schedule;timetable;homework;school;
+Actions=water;
+
+[Desktop Action water]
+Name=Drank a glass of water
+Name[it]=Ho bevuto un bicchiere d'acqua
+Name[ru]=Выпит стакан воды
+Exec=quire --water

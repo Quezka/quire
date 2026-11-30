@@ -22,7 +22,7 @@ RESTARTING = "QUIRE_RESTARTING"  # set for the new copy by Settings → Restart 
 
 
 def run(services: Services, argv: list[str], background: bool = False,
-        app: QApplication | None = None, splash=None) -> int:
+        app: QApplication | None = None, splash=None, water: bool = False) -> int:
     from .background import SingleInstance, Tray, instance_name
     from . import notify
     from .main_window import MainWindow
@@ -31,7 +31,9 @@ def run(services: Services, argv: list[str], background: bool = False,
     single = SingleInstance(instance_name(str(services.storage.location)), app)
     if os.environ.pop(RESTARTING, None):
         single.wait_until_gone()
-    if single.already_running():
+    if water and single.already_running(b"water"):
+        return 0  # the running Quire logs it
+    if not water and single.already_running():
         if splash is not None:
             splash.close_now()
         return 0  # the running Quire shows its window instead
@@ -42,6 +44,7 @@ def run(services: Services, argv: list[str], background: bool = False,
     tray = Tray(app) if Tray.available() else None
     window = MainWindow(services, tray)
     single.activated.connect(window.bring_back)
+    single.water_requested.connect(window.drink_glass)
     notify.on_click(window.bring_back)  # clicking a notification opens Quire
     if tray is not None:
         notify.share_tray(tray.icon)
@@ -59,7 +62,9 @@ def run(services: Services, argv: list[str], background: bool = False,
     app.aboutToQuit.connect(services.quiet.release)
     if splash is not None:
         splash.step(_("Ready"), 1.0)
-    if not (background and tray is not None):
+    if water:
+        window.drink_glass()  # Quire wasn't running: log it, then wait in the tray
+    if not ((background or water) and tray is not None):
         window.show()
     if splash is not None:
         splash.finish()
