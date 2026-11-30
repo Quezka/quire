@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.54.1] - 2026-11-30
+
+- The start-up screen is now the suite's own, in Quire's plain colour (no more gradient).
+
 ## [0.54.0] - 2026-11-30
 
 - **Resizable panes:** the notes list, Today's side column and School's two columns can be dragged wider or narrower; Quire remembers the sizes.
