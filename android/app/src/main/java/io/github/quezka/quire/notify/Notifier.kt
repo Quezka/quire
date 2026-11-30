@@ -220,24 +220,39 @@ class Notifier(private val context: Context) {
     }
 
     /** The digest's lines: for the notification and for the Digest button on Today. The main thing first. */
+    /** The digest as short spoken sentences, like someone telling you about your day (same as the desktop's). */
     fun digestLines(p: AssistantManager.DigestParts): List<String> = buildList {
+        fun join(xs: List<String>) = if (xs.size <= 1) xs.joinToString("") else
+            context.getString(R.string.digest_and, xs.dropLast(1).joinToString(", "), xs.last())
+        add(context.getString(if (p.morning) R.string.digest_intro_today else R.string.digest_intro_tomorrow))
         p.main?.let { add(context.getString(R.string.digest_main, it)) }
-        if (p.items.isEmpty()) add(context.getString(if (p.morning) R.string.digest_free_today else R.string.digest_free_tomorrow))
         // every class/event/shift (cap 12 + "more"); routines folded into one line <- they pushed events out
         val routine = io.github.quezka.quire.domain.ItemKind.ROUTINE
         val allDay = p.items.filter { it.kind != routine && it.end - it.start >= 24 * 60 }
         val timed = p.items.filter { it.kind != routine && it.end - it.start < 24 * 60 }.sortedBy { it.start }
+        if (allDay.isEmpty() && timed.isEmpty())
+            add(context.getString(if (p.morning) R.string.digest_free_today else R.string.digest_free_tomorrow))
         for (i in allDay) add(context.getString(R.string.digest_all_day, i.title))
-        for (i in timed.take(12)) add("${minutes(i.start)}  ${i.title}")
+        val shown = timed.take(12)
+        if (shown.size == 1) add(context.getString(R.string.digest_one, minutes(shown[0].start), shown[0].title))
+        else shown.forEachIndexed { n, i ->
+            val res = when (n) { 0 -> R.string.digest_first; shown.lastIndex -> R.string.digest_last; else -> R.string.digest_then }
+            add(context.getString(res, minutes(i.start), i.title))
+        }
         if (timed.size > 12) add(context.getString(R.string.digest_more, timed.size - 12))
         p.items.filter { it.kind == routine }.sortedBy { it.start }.takeIf { it.isNotEmpty() }?.let { r ->
-            add(context.getString(R.string.digest_routines, r.joinToString(" · ") { "${minutes(it.start)} ${it.title}" }))
+            add(context.getString(R.string.digest_routines, join(r.map { context.getString(R.string.digest_at, minutes(it.start), it.title) })))
         }
-        for (t in p.due.filter { it.title != p.main }.take(4)) add(context.getString(R.string.digest_task, t.title))
+        val due = p.due.filter { it.title != p.main }.take(4).map { it.title }
+        if (due.size == 1) add(context.getString(R.string.digest_task, due[0]))
+        else if (due.isNotEmpty()) add(context.getString(R.string.digest_tasks, join(due)))
         if (p.overdue > 0) add(context.resources.getQuantityString(R.plurals.digest_overdue, p.overdue, p.overdue))
-        for (idea in p.ideas.take(5)) add(context.getString(R.string.digest_idea, idea))
+        val ideas = p.ideas.take(5)
+        if (ideas.size == 1) add(context.getString(R.string.digest_idea, ideas[0]))
+        else if (ideas.isNotEmpty()) add(context.getString(R.string.digest_ideas, join(ideas)))
         p.resurfaced?.let { add(context.getString(R.string.digest_idea_back, it.text.lineSequence().first())) }
         for ((app, count) in p.held.take(6)) add(context.getString(R.string.digest_held, app, count))
+        add(context.getString(if (p.morning) R.string.digest_bye_morning else R.string.digest_bye_evening))
     }
 
     fun digestTitle(morning: Boolean): String =
