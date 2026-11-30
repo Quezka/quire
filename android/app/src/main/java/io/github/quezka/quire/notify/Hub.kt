@@ -41,6 +41,23 @@ class Hub(private val context: Context, private val settings: Settings) {
         return listeners.contains(ComponentName(context, HubListener::class.java).flattenToString())
     }
 
+    /**
+     * Listener unbound (miui kills it, app update, reboot race) -> android stops calling it, access still shows on.
+     * requestRebind; component off/on forces miui to bind again.
+     */
+    fun keepListening() {
+        if (!enabled || !access() || HubListener.connected) return
+        val component = ComponentName(context, HubListener::class.java)
+        runCatching { NotificationListenerService.requestRebind(component) }
+        runCatching {
+            val pm = context.packageManager
+            pm.setComponentEnabledSetting(component, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                android.content.pm.PackageManager.DONT_KILL_APP)
+            pm.setComponentEnabledSetting(component, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                android.content.pm.PackageManager.DONT_KILL_APP)
+        }
+    }
+
     fun rule(pkg: String): Rule = Rule.of(settings.get("hub.rule.$pkg")) ?: Rule.HOLD
     fun setRule(pkg: String, rule: Rule) = settings.set("hub.rule.$pkg", rule.code)
 
@@ -118,8 +135,23 @@ class Hub(private val context: Context, private val settings: Settings) {
 
 /** Android hands every notification here once the user grants notification access to Quire. */
 class HubListener : NotificationListenerService() {
+    override fun onListenerConnected() {
+        connected = true
+        // posted while unbound -> still on screen: take them now
+        runCatching { activeNotifications?.forEach { onNotificationPosted(it) } }
+    }
+
+    override fun onListenerDisconnected() {
+        connected = false
+        runCatching { requestRebind(ComponentName(this, HubListener::class.java)) }
+    }
+
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val hub = applicationContext.container.hub
-        if (hub.take(sbn)) cancelNotification(sbn.key)
+        if (runCatching { hub.take(sbn) }.getOrDefault(false)) cancelNotification(sbn.key)
+    }
+
+    companion object {
+        @Volatile var connected = false
     }
 }

@@ -189,6 +189,7 @@ class MainActivity : ComponentActivity() {
         container.sync.syncNow() // pick up what changed on the computer
         container.focus.tick(announce = false)
         container.reminders.plan()
+        container.hub.keepListening() // listener dropped by the system -> bind again
     }
 }
 
