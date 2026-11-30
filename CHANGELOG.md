@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.55.0] - 2026-11-30
+
+- **Passwords.** A password vault on each device, locked with a master password and encrypted (desktop: scrypt + AES-256-GCM; phone: PBKDF2 + AES-256-GCM). It is **never synced**: each device keeps its own, and nobody can recover a forgotten master password. Generate strong passwords, copy them (the clipboard clears after 30 seconds), search. It locks after 5 idle minutes and when the window closes (desktop) or Quire leaves the screen (phone); no screenshots of it on the phone.
+
 ## [0.54.1] - 2026-11-30
 
 - The start-up screen is now the suite's own, in Quire's plain colour (no more gradient).
