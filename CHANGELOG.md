@@ -4,6 +4,14 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.57.0] - 2026-12-03
+
+- **The desktop app is now written in Rust.** Same look, same pages and the same data file: upgrading keeps all your notes, timetable, tasks, sleep and water logs, meals and passwords.
+- Everything from 0.56 is there: Today with the day grid and quick log, Week, Coursework, Notes (pictures, Ligature diagrams, PDF export), School (Classeviva), Work, Focus, Health, Meals, Ideas, Passwords, Settings, sync, tray, notifications and the morning digest.
+- The open note and the open login are highlighted in their lists.
+- `quire --water` and the "Drank a glass of water" shortcut work as before; opening Quire again brings up the window that's already running.
+- Update from Quay, or from Quire's own Settings › Updates.
+
 ## [0.56.0] - 2026-11-30
 
 - **Meals.** Plan the week's breakfasts, lunches, dinners and snacks (desktop: a Meals page; phone: More › Meals). Mark a meal to **cook ahead** on an earlier day: Meal prep lists what to cook when, and the morning digest says it. The **shopping list** gathers every meal's ingredients for the week (ticks stay on each device). "Plan next week the same" copies the week. Meals sync between your devices (needs this version on all of them).

@@ -3,8 +3,9 @@
 *A quire is a bundle of pages folded together, the old name for a notebook section.*
 
 Quire puts your school timetable, a day planner, your notes, your work shifts and your
-Classeviva register in one place. It's a native desktop app for **Linux and Windows** (Python
-and Qt 6 / PySide6), with a companion **Android** app (Kotlin and Jetpack Compose). Your data
+Classeviva register in one place. It's a native desktop app for **Linux and Windows** (Rust and
+egui, built from [suite-rs](https://github.com/Quezka/suite-rs) `crates/quire`; the Python / Qt
+version in `quire/` is frozen at 0.56), with a companion **Android** app (Kotlin and Jetpack Compose). Your data
 stays on your devices; syncing between them is optional and goes through a Firebase project
 you own.
 
