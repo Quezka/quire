@@ -87,9 +87,17 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      # gradle deps + robolectric android jars cached <- robolectric download @ test time = flaky (0.58.0 fail)
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/app/build.gradle.kts') }}
+          restore-keys: robolectric-
       - name: Android tests
         working-directory: android
-        run: ./gradlew --no-daemon testDebugUnitTest
+        # 1 retry <- maven download hiccup != real test fail
+        run: ./gradlew --no-daemon testDebugUnitTest || ./gradlew --no-daemon testDebugUnitTest
       - name: Build the APK (signed with the Quire key on this repository)
         working-directory: android
         env:
