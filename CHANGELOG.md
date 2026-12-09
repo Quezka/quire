@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.59.0] - 2026-12-09
+
+- **Food tracking on the phone.** In a meal, "Add food" searches your saved foods or Open Food Facts, or scans a product's barcode; choose the grams and the calories, protein, carbs and fat add up. Meals shows today's calories against your goal as a ring, with protein, carbs and fat bars. Set the goal yourself or work it out from your weight, height, age and activity.
+
 ## [0.58.4] - 2026-12-09
 
 - **Phone fix:** Settings, Meals and the other pages under More no longer hide their last rows behind the bottom bar (Settings → About is visible again).
