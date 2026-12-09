@@ -9,6 +9,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.pager.HorizontalPager
@@ -204,6 +206,10 @@ private fun MorePages(container: Container, version: Int, page: Page?, open: (Pa
     BackHandler(enabled = page != null) { open(null) }
     AnimatedContent(page, transitionSpec = { push(forward = targetState != null) }, label = "page") { shown ->
         val back = { open(null) }
+        // more pages: end above the nav bar (were drawn under it => last rows hidden, e.g. settings about)
+        // consume => inner scaffolds no add the system bar inset again
+        val bottom = if (shown == null) 0.dp else LocalBottomInset.current
+        Box(Modifier.fillMaxSize().padding(bottom = bottom).consumeWindowInsets(PaddingValues(bottom = bottom))) {
         when (shown) {
             null -> MoreScreen(container, open)
             Page.SCHOOL -> SchoolScreen(container, version, back)
@@ -217,6 +223,7 @@ private fun MorePages(container: Container, version: Int, page: Page?, open: (Pa
             Page.IDEAS -> io.github.quezka.quire.ui.IdeasScreen(container, version, back)
             Page.PASSWORDS -> io.github.quezka.quire.ui.PasswordsScreen(container, back)
             Page.MEALS -> io.github.quezka.quire.ui.MealsScreen(container, version, back)
+        }
         }
     }
 }
