@@ -184,7 +184,7 @@ class Notifier(private val context: Context) {
 
     @Suppress("MissingPermission")
     fun nowNext(now: io.github.quezka.quire.domain.AgendaItem?, next: io.github.quezka.quire.domain.AgendaItem?,
-                step: io.github.quezka.quire.domain.Task?, drunk: Int, goal: Int) {
+                step: io.github.quezka.quire.domain.Task?, drunk: Int, goal: Int, live: Boolean = false) {
         val title = when {
             now != null -> context.getString(R.string.glance_now, now.title, minutes(now.end))
             next != null -> context.getString(R.string.glance_next, next.title, minutes(next.start))
@@ -204,7 +204,26 @@ class Notifier(private val context: Context) {
             .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setContentIntent(openApp(0))
             .addAction(ideaReplyAction())
+        if (live) {
+            // android 16 live update: same extras as NotificationCompat.setRequestPromotedOngoing / setShortCriticalText
+            // (compileSdk 35 => keys by name) ; promoted => shown on the always-on display + status bar chip
+            // ! must stay ongoing, titled, not colorized, BigText style
+            builder.extras.putBoolean("android.requestPromotedOngoing", true)
+            val chip = when {
+                now != null -> minutes(now.end)
+                next != null -> minutes(next.start)
+                else -> null
+            }
+            if (chip != null) builder.extras.putCharSequence("android.shortCriticalText", chip)
+        }
         if (allowed()) NotificationManagerCompat.from(context).notify(NOW_ID, builder.build())
+    }
+
+    /** android 16+: false when the user turned live updates off for quire (system settings) */
+    fun canPromote(): Boolean {
+        if (Build.VERSION.SDK_INT < 36) return false
+        val manager = context.getSystemService(NotificationManager::class.java)
+        return runCatching { manager.javaClass.getMethod("canPostPromotedNotifications").invoke(manager) as Boolean }.getOrDefault(true)
     }
 
     fun cancelNow() = NotificationManagerCompat.from(context).cancel(NOW_ID)

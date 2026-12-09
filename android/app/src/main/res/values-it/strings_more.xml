@@ -625,4 +625,8 @@
     <string name="meal_protein">Proteine g</string>
     <string name="meal_carbs">Carboidrati g</string>
     <string name="meal_fat">Grassi g</string>
+    <string name="assistant_aod">Mostralo sul display sempre attivo</string>
+    <string name="assistant_aod_hint">Android 16: adesso e dopo come aggiornamento in tempo reale, sul display sempre attivo e come chip nella barra di stato.</string>
+    <string name="assistant_aod_old">Gli aggiornamenti in tempo reale richiedono Android 16 o successivo.</string>
+    <string name="assistant_aod_allow">Consenti gli aggiornamenti in tempo reale a Quire</string>
 </resources>
