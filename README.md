@@ -209,55 +209,20 @@ there's a new version, you see what's new and can update, skip that version, or 
 | Ctrl+` | Inline code (notes) |
 | Ctrl+= / Ctrl+- / Ctrl+0 | Zoom in / out / fit the day (Today, Week) |
 
-## Running from source
+## Run from source
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e .          # Windows: .venv\Scripts\pip install -e .
-.venv/bin/quire                     # or: python -m quire
-.venv/bin/quire --demo              # try it with sample data (separate throwaway database)
+Quire is written in Rust. The code lives in [suite-rs](https://github.com/Quezka/suite-rs) (`crates/quire`), with the
+rest of the suite; this repository holds the release builds, which CI makes from the suite-rs commit in
+`suite-rs.ref`, and the frozen Python version in `quire/`, kept only as the reference for file compatibility.
+
+```sh
+git clone https://github.com/Quezka/suite-rs && cd suite-rs
+cargo run --release -p quire --bin quire-rs -- --demo
+cargo test -p quire
 ```
 
-Data lives in `~/.local/share/Quire/quire.db` on Linux and `%APPDATA%\Quire\quire.db` on
-Windows. Use `--db path/to/file.db` to point somewhere else.
-
-## Installing
-
-**Debian / Ubuntu (.deb):**
-
-```bash
-pip install -e ".[build]"
-python scripts/build.py --deb                  # → dist/quire_<version>_<arch>.deb
-sudo apt install ./dist/quire_*.deb
-```
-
-The package installs the self-contained app to `/opt/quire`, a `quire` command, and a menu
-entry with an icon. Remove it with `sudo apt remove quire`. Your notes and timetable are
-stored in your home folder and are left untouched.
-
-**Linux from source (per-user, no root):**
-
-```bash
-./scripts/install-linux.sh
-```
-
-**Windows installer:**
-
-```bash
-pip install -e ".[build]"
-python scripts/build.py --installer   # needs Inno Setup 6; output in dist/
-```
-
-This makes `Quire-<version>-windows-x64-setup.exe`, a setup wizard built with Inno Setup from
-`packaging/quire.iss`. It installs per user by default (no admin), adds Start menu and
-uninstall entries, and upgrades in place. `--onefile` still makes a single portable binary.
-
-PyInstaller builds for the platform it runs on, so build the installer on Windows. The GitHub
-Actions workflow in `.github/workflows/build.yml` builds the `.deb`, the setup `.exe` and the
-Android APK on every push and uploads them as artifacts.
-
-**Android:** download the APK from the releases, or build it as described under
-[Android app](#android-app).
+Releases (Linux `.deb`, Windows setup) are on the [releases page](https://github.com/Quezka/quire/releases), or
+install and update Quire with Quay.
 
 ## Releasing a new version
 
