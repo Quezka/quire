@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.61.0] - 2026-12-10
+
+- **Calendar, like Google Calendar.** The Week page is now Calendar, with Day, Week and Month views, Today and previous/next buttons, a Create button and a small month to jump to any day. Events are solid coloured blocks with their time (and room when it fits); today's date sits in a filled circle; all-day items show as pills in their day; click a date to open that day. Month view shows each day's events with "+N more".
+
 ## [0.60.0] - 2026-12-09
 
 - **Desktop redesign, first part.** The sidebar is grouped (Plan, Write, School and work, Wellbeing) and cards have a visible edge. Notes: the notebook filter and "Filed in" are dropdowns, and formatting is one row of icon buttons. Coursework: courses on one line, one tidy line of details per task, only late dates in red. Today: quick log is three equal tiles, the day grid is calmer with bigger event text. Interface size in Settings is a dropdown.
