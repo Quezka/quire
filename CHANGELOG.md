@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.58.4] - 2026-12-09
+
+- **Phone fix:** Settings, Meals and the other pages under More no longer hide their last rows behind the bottom bar (Settings → About is visible again).
+
 ## [0.58.3] - 2026-12-09
 
 - **Fix:** notes no longer crash Quire when a line has accented letters (à, ù…) before bold, italic or code.
