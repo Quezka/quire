@@ -53,6 +53,7 @@
 
   <!-- Newest first. Every released version needs an entry; tests enforce it. -->
   <releases>
+    <release version="0.58.1" date="2026-12-09"/>
     <release version="0.58.0" date="2026-12-09"/>
     <release version="0.56.0" date="2026-11-30">
       <description><p>Meals: weekly plan, meal prep and a shopping list, synced.</p></description>

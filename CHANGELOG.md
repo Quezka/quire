@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.58.1] - 2026-12-09
+
+- **Calories on the phone too.** The Android app shows and edits the calories, protein, carbs and fat of a meal, and the week shows each meal's and day's calories. (0.58.0's phone build did not get published.)
+
 ## [0.58.0] - 2026-12-09
 
 - **Calories in Meals.** A meal can now carry calories, protein, carbs and fat. "Add a food…" searches your own foods and the free Open Food Facts catalogue (by name or barcode) and adds the right amount for the grams you ate. Set a daily goal, typed in or worked out from your weight, height, age and activity, and the Meals page shows a ring with what's left today plus protein, carbs and fat bars. The week grid shows the calories of each meal and day. Nutrition travels with your meals to your other devices.
