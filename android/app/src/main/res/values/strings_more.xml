@@ -620,4 +620,9 @@
     <string name="digest_as_snack">as a snack</string>
     <string name="digest_meals">To eat: %1$s.</string>
     <string name="digest_prep">Cook ahead today: %1$s.</string>
+    <string name="meal_nutrition">Calories and nutrients (optional)</string>
+    <string name="meal_kcal">kcal</string>
+    <string name="meal_protein">Protein g</string>
+    <string name="meal_carbs">Carbs g</string>
+    <string name="meal_fat">Fat g</string>
 </resources>

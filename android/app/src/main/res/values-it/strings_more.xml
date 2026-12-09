@@ -620,4 +620,9 @@
     <string name="digest_as_snack">come spuntino</string>
     <string name="digest_meals">Da mangiare: %1$s.</string>
     <string name="digest_prep">Da preparare oggi: %1$s.</string>
+    <string name="meal_nutrition">Calorie e nutrienti (facoltativo)</string>
+    <string name="meal_kcal">kcal</string>
+    <string name="meal_protein">Proteine g</string>
+    <string name="meal_carbs">Carboidrati g</string>
+    <string name="meal_fat">Grassi g</string>
 </resources>

@@ -10,6 +10,11 @@ data class Meal(
     val title: String,
     val ingredients: String = "",
     val prepDay: LocalDate? = null,
+    /** kcal, protein, carbs, fat (g); null = not counted (desktop 0.58+) */
+    val kcal: Double? = null,
+    val protein: Double? = null,
+    val carbs: Double? = null,
+    val fat: Double? = null,
 )
 
 object Meals {

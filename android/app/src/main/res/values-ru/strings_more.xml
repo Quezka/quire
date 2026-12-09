@@ -640,4 +640,9 @@
     <string name="digest_as_snack">на перекус</string>
     <string name="digest_meals">Что поесть: %1$s.</string>
     <string name="digest_prep">Приготовить сегодня заранее: %1$s.</string>
+    <string name="meal_nutrition">Калории и нутриенты (по желанию)</string>
+    <string name="meal_kcal">ккал</string>
+    <string name="meal_protein">Белки г</string>
+    <string name="meal_carbs">Углеводы г</string>
+    <string name="meal_fat">Жиры г</string>
 </resources>
