@@ -4,6 +4,11 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.58.2] - 2026-12-09
+
+- **Always-on display (Android 16).** Settings → Assistant → "Show it on the always-on display" turns the lock-screen glance (now, next, water) into a Live Update: it stays on the always-on display and shows the next time as a chip in the status bar.
+- **Lock-screen widgets.** The agenda and notes widgets can go on the lock screen's widget page (Android 16 QPR2 and later).
+
 ## [0.58.1] - 2026-12-09
 
 - **Calories on the phone too.** The Android app shows and edits the calories, protein, carbs and fat of a meal, and the week shows each meal's and day's calories. (0.58.0's phone build did not get published.)
