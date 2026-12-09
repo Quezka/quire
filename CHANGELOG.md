@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.58.3] - 2026-12-09
+
+- **Fix:** notes no longer crash Quire when a line has accented letters (à, ù…) before bold, italic or code.
+
 ## [0.58.2] - 2026-12-09
 
 - **Always-on display (Android 16).** Settings → Assistant → "Show it on the always-on display" turns the lock-screen glance (now, next, water) into a Live Update: it stays on the always-on display and shows the next time as a chip in the status bar.
