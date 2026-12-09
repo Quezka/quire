@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.60.0] - 2026-12-09
+
+- **Desktop redesign, first part.** The sidebar is grouped (Plan, Write, School and work, Wellbeing) and cards have a visible edge. Notes: the notebook filter and "Filed in" are dropdowns, and formatting is one row of icon buttons. Coursework: courses on one line, one tidy line of details per task, only late dates in red. Today: quick log is three equal tiles, the day grid is calmer with bigger event text. Interface size in Settings is a dropdown.
+
 ## [0.59.0] - 2026-12-09
 
 - **Food tracking on the phone.** In a meal, "Add food" searches your saved foods or Open Food Facts, or scans a product's barcode; choose the grams and the calories, protein, carbs and fat add up. Meals shows today's calories against your goal as a ring, with protein, carbs and fat bars. Set the goal yourself or work it out from your weight, height, age and activity.
