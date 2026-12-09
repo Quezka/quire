@@ -185,12 +185,17 @@ object Codec {
         val d = r.data!!
         val day = d.strOrNull("day")?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return null
         return Meal(r.uid, day, d.str("slot", "dinner"), d.str("title"), d.str("ingredients"),
-            d.strOrNull("prep")?.let { runCatching { LocalDate.parse(it) }.getOrNull() })
+            d.strOrNull("prep")?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
+            d.double("kcal"), d.double("protein"), d.double("carbs"), d.double("fat"))
     }
 
     fun mealData(m: Meal, previous: JsonObject?) = merged(previous, mapOf(
         "day" to JsonPrimitive(m.day.toString()), "slot" to JsonPrimitive(m.slot), "title" to JsonPrimitive(m.title),
-        "ingredients" to JsonPrimitive(m.ingredients), "prep" to (m.prepDay?.let { JsonPrimitive(it.toString()) } ?: kotlinx.serialization.json.JsonNull)))
+        "ingredients" to JsonPrimitive(m.ingredients), "prep" to (m.prepDay?.let { JsonPrimitive(it.toString()) } ?: kotlinx.serialization.json.JsonNull),
+        // nutrition: null clears it on the other devices (desktop reads null = not counted)
+        "kcal" to num(m.kcal), "protein" to num(m.protein), "carbs" to num(m.carbs), "fat" to num(m.fat)))
+
+    private fun num(v: Double?) = v?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull
 
     // ---- routines ----
 
