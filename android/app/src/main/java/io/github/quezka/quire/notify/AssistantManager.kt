@@ -19,6 +19,11 @@ class AssistantManager(
     private val now: () -> LocalDateTime = LocalDateTime::now,
 ) {
     private fun on(key: String) = settings.get("assistant.$key") != "0"
+
+    /** glance as an android 16 live update (always-on display + status chip) ; off until asked */
+    var onAlwaysOnDisplay: Boolean
+        get() = settings.get("assistant.aod") == "1"
+        set(v) { settings.set("assistant.aod", if (v) "1" else "0"); updateNow() }
     fun set(key: String, on: Boolean) { settings.set("assistant.$key", if (on) "1" else "0"); plan(); updateNow() }
     fun isOn(key: String) = on(key)
 
@@ -66,7 +71,7 @@ class AssistantManager(
         val day = repo.day(t.toLocalDate())
         val (current, coming) = Assistant.nowNext(day.items, t.hour * 60 + t.minute)
         val step = step()
-        notifier.nowNext(current, coming, step, water.drunkToday(), water.profile().reminderGoal)
+        notifier.nowNext(current, coming, step, water.drunkToday(), water.profile().reminderGoal, onAlwaysOnDisplay)
     }
 
     /** Morning before 15:00, evening after. The evening one hands over the held notifications and clears them. */

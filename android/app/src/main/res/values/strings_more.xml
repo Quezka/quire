@@ -625,4 +625,8 @@
     <string name="meal_protein">Protein g</string>
     <string name="meal_carbs">Carbs g</string>
     <string name="meal_fat">Fat g</string>
+    <string name="assistant_aod">Show it on the always-on display</string>
+    <string name="assistant_aod_hint">Android 16: now and next as a Live Update, on the always-on display and as a chip in the status bar.</string>
+    <string name="assistant_aod_old">Live Updates need Android 16 or later.</string>
+    <string name="assistant_aod_allow">Allow Live Updates for Quire</string>
 </resources>

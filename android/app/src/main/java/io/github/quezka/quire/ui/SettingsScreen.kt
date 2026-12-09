@@ -311,6 +311,16 @@ private fun AssistantPanel(container: Container) {
     Panel(stringResource(R.string.assistant), Modifier.animateContentSize(Motion.gentle())) {
         key(shown) {
             row(R.string.assistant_glance, R.string.assistant_glance_hint, assistant.isOn("glance")) { assistant.set("glance", it) }
+            if (assistant.isOn("glance")) {
+                row(R.string.assistant_aod, R.string.assistant_aod_hint, assistant.onAlwaysOnDisplay) { assistant.onAlwaysOnDisplay = it }
+                if (assistant.onAlwaysOnDisplay) {
+                    if (Build.VERSION.SDK_INT < 36) Hint(stringResource(R.string.assistant_aod_old))
+                    else if (!container.notifier.canPromote()) OutlinedButton(onClick = {
+                        runCatching { context.startActivity(Intent("android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS")
+                            .putExtra(AndroidSettings.EXTRA_APP_PACKAGE, context.packageName)) }
+                    }) { Text(stringResource(R.string.assistant_aod_allow)) }
+                }
+            }
             row(R.string.assistant_digest, R.string.assistant_digest_hint, assistant.isOn("digest")) { assistant.set("digest", it) }
             row(R.string.assistant_nudges, R.string.assistant_nudges_hint, assistant.isOn("nudges")) { assistant.set("nudges", it) }
             // your own times (were fixed at 7:30 / 21:30 / 15:00)

@@ -645,4 +645,8 @@
     <string name="meal_protein">Белки г</string>
     <string name="meal_carbs">Углеводы г</string>
     <string name="meal_fat">Жиры г</string>
+    <string name="assistant_aod">Показывать на Always-on Display</string>
+    <string name="assistant_aod_hint">Android 16: «сейчас и дальше» как живое обновление — на Always-on Display и значком в строке состояния.</string>
+    <string name="assistant_aod_old">Живые обновления работают на Android 16 и новее.</string>
+    <string name="assistant_aod_allow">Разрешить живые обновления для Quire</string>
 </resources>
