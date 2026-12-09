@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.61.1] - 2026-12-10
+
+- **Tidier pages.** Meals: the week table's columns line up with their headings, meals are tiles with their calories, empty slots are dashed "+" boxes, and today's row is highlighted. Sleep: each time has its label above it, and quality is a row of even round buttons. Focus: the timer ring is no longer cut at the sides. Settings: currency is a dropdown.
+
 ## [0.61.0] - 2026-12-10
 
 - **Calendar, like Google Calendar.** The Week page is now Calendar, with Day, Week and Month views, Today and previous/next buttons, a Create button and a small month to jump to any day. Events are solid coloured blocks with their time (and room when it fits); today's date sits in a filled circle; all-day items show as pills in their day; click a date to open that day. Month view shows each day's events with "+N more".
