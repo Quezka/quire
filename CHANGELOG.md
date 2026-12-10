@@ -4,6 +4,12 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.62.1] - 2026-12-10
+
+- Settings and other pages fit narrow windows and phone screens: cards no longer run past the right edge, and rows of buttons wrap onto a second line.
+- Focus timer settings show the minus, value and plus on the right, with the label beside them.
+- Phone (Rust preview): the desktop-only Startup settings are hidden.
+
 ## [0.62.0] - 2026-12-10
 
 - **Notifications per event, like Google Calendar.** Each event can have its own notifications (at the start, 5 minutes up to a week before), on the computer and on the phone. They come even when the general reminder is off; events you don't touch keep using the reminder setting. Pick them under "Notifications" when you create or edit an event.
