@@ -661,4 +661,22 @@
     <string name="meal_food_none">Nessun risultato.</string>
     <string name="meal_food_offline">Open Food Facts non risponde. Controlla la connessione.</string>
     <string name="meal_favourite">Preferito</string>
+    <string name="notifications">Notifiche</string>
+    <string name="alert_at_start">All\'inizio</string>
+    <string name="alert_day">1 giorno prima</string>
+    <string name="alert_week">1 settimana prima</string>
+    <string name="alert_default">Predefinita: %1$s</string>
+    <string name="alert_default_off">Predefinita: promemoria spenti</string>
+    <string name="alert_none">Nessuna notifica</string>
+    <string name="alert_remove">Rimuovi</string>
+    <string name="alert_add">Aggiungi notifica</string>
+    <string name="alert_use_default">Usa predefinita</string>
+    <plurals name="alert_minutes">
+        <item quantity="one">%d minuto prima</item>
+        <item quantity="other">%d minuti prima</item>
+    </plurals>
+    <plurals name="alert_hours">
+        <item quantity="one">%d ora prima</item>
+        <item quantity="other">%d ore prima</item>
+    </plurals>
 </resources>

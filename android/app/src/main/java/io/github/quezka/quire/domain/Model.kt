@@ -43,6 +43,8 @@ data class Event(
     val title: String,
     val details: String = "",
     val color: String = "#8a8f98",
+    /** Own notifications, minutes before (like Google Calendar); null = the reminder setting, empty = none. */
+    val alerts: List<Int>? = null,
 ) {
     /** A moment with no duration is stored as a one-minute event (as on the desktop). */
     val isMilestone get() = end - start == MILESTONE_MINUTES

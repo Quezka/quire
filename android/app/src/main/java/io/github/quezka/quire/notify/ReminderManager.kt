@@ -45,7 +45,8 @@ class ReminderManager(
         val sent = sent()
         val coming = upcoming(time.minusMinutes(2))
         val due = coming.filter { it.at <= time.plusMinutes(1) && it.key !in sent }
-        for (r in due) notifier.reminder(r, time)
+        // several alerts of one event due at once (phone was off): show only the latest
+        for (r in due.groupBy { it.thing }.values.map { group -> group.maxBy { it.at } }) notifier.reminder(r, time)
         // snoozed ones whose time came: once more
         val snoozed = snoozed()
         val again = snoozed.filterValues { it <= time.plusMinutes(1) }.keys

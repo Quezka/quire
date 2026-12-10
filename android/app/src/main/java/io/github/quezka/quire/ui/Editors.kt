@@ -23,11 +23,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -234,13 +237,16 @@ fun EventEditor(repo: Repository, uid: String?, day: LocalDate, close: () -> Uni
     var color by remember { mutableStateOf(existing?.color ?: "#8a8f98") }
     var moment by remember { mutableStateOf(existing?.isMilestone ?: milestone) }
     var allDay by remember { mutableStateOf(existing != null && existing.start == 0 && existing.end == MINUTES_PER_DAY) }
+    var alerts by remember { mutableStateOf(existing?.alerts) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val reminderDefault = remember { runCatching { (context.applicationContext as io.github.quezka.quire.QuireApp).container.reminders.settings().minutesBefore }.getOrDefault(10) }
     EditorSheet(stringResource(if (existing == null) (if (moment) R.string.new_milestone else R.string.new_event) else R.string.edit_event), close,
         canSave = title.isNotBlank() && (allDay || moment || end > start),
         onSave = {
             val from = if (allDay) 0 else if (moment) minOf(start, MINUTES_PER_DAY - MILESTONE_MINUTES) else start
             val until = if (allDay) MINUTES_PER_DAY else if (moment) from + MILESTONE_MINUTES else end
             repo.saveEvent(Event(existing?.uid ?: Codec.newUid(), date, from, until, title,
-                io.github.quezka.quire.domain.Quiet.withMark(details, quiet), color)); close()
+                io.github.quezka.quire.domain.Quiet.withMark(details, quiet), color, alerts)); close()
         },
         onDelete = existing?.let { { repo.deleteEvent(it.uid); close() } }) {
         OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(),
@@ -265,11 +271,55 @@ fun EventEditor(repo: Repository, uid: String?, day: LocalDate, close: () -> Uni
         }
         if (!allDay && !moment && end <= start) Text(stringResource(R.string.ends_before_start), color = MaterialTheme.colorScheme.error)
         ColorPicker(color) { color = it }
+        if (!allDay) EventAlerts(alerts, reminderDefault) { alerts = it }
         OutlinedTextField(details, { details = it }, Modifier.fillMaxWidth().heightIn(min = 90.dp),
             label = { Text(stringResource(R.string.details)) })
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.quiet_this_event), Modifier.weight(1f))
             Switch(quiet, { quiet = it })
+        }
+    }
+}
+
+private val ALERT_CHOICES = listOf(0, 5, 10, 15, 30, 60, 120, 1440, 10_080)
+
+@Composable
+fun alertLabel(m: Int): String = when (m) {
+    0 -> stringResource(R.string.alert_at_start)
+    1440 -> stringResource(R.string.alert_day)
+    10_080 -> stringResource(R.string.alert_week)
+    else -> if (m % 60 == 0) pluralStringResource(R.plurals.alert_hours, m / 60, m / 60)
+            else pluralStringResource(R.plurals.alert_minutes, m, m)
+}
+
+/** An event's own notifications, like Google Calendar; untouched = the reminder setting ([default], null = off). */
+@Composable
+fun EventAlerts(alerts: List<Int>?, default: Int?, onChange: (List<Int>?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.notifications), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        when {
+            alerts == null -> Text(if (default == null) stringResource(R.string.alert_default_off)
+                else stringResource(R.string.alert_default, alertLabel(default)))
+            alerts.isEmpty() -> Text(stringResource(R.string.alert_none))
+            else -> for (m in alerts) Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Notifications, null, Modifier.padding(end = 8.dp))
+                Text(alertLabel(m), Modifier.weight(1f))
+                IconButton({ onChange(alerts - m) }) { Icon(Icons.Filled.Close, stringResource(R.string.alert_remove)) }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box {
+                OutlinedButton({ open = true }) { Text(stringResource(R.string.alert_add)) }
+                DropdownMenu(open, { open = false }) {
+                    for (m in ALERT_CHOICES) DropdownMenuItem({ Text(alertLabel(m)) }, {
+                        open = false
+                        onChange(((alerts ?: listOfNotNull(default)) + m).distinct().sorted())
+                    })
+                }
+            }
+            if (alerts != null) TextButton({ onChange(null) }) { Text(stringResource(R.string.alert_use_default)) }
         }
     }
 }

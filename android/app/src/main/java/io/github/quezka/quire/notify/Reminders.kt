@@ -42,25 +42,35 @@ data class ReminderSettings(
 }
 
 /** One reminder: when to show it, and for what. */
-data class Reminder(val at: LocalDateTime, val starts: LocalDateTime, val item: AgendaItem) {
-    val key get() = "${item.kind}|${item.refUid}|$starts"
+data class Reminder(val at: LocalDateTime, val starts: LocalDateTime, val item: AgendaItem, val alert: Int? = null) {
+    /** Ends with the start time (ReminderManager keeps keys by it); an own alert adds its minutes. */
+    val key get() = if (alert == null) "${item.kind}|${item.refUid}|$starts" else "${item.kind}|${item.refUid}|m$alert|$starts"
+    val thing get() = "${item.kind}|${item.refUid}|$starts"
 }
 
 object ReminderPlan {
     /** Reminders for things starting from [now] to [now] + [hours], soonest first. The
      *  after-midnight part of a shift that began the day before isn't announced again. */
     fun upcoming(settings: ReminderSettings, now: LocalDateTime, itemsOn: (LocalDate) -> List<AgendaItem>,
-                 hours: Long = 36): List<Reminder> {
-        val before = settings.minutesBefore ?: return emptyList()
+                 hours: Long = 24 * 7 + 12): List<Reminder> {
+        val before = settings.minutesBefore
         val horizon = now.plusHours(hours)
         val result = mutableListOf<Reminder>()
         var day = now.toLocalDate()
         while (day <= horizon.toLocalDate()) {
             for (item in itemsOn(day)) {
-                if (item.continues || item.isAllDay || !settings.wants(item.kind)) continue
+                if (item.continues || item.isAllDay) continue
                 val starts = day.atStartOfDay().plusMinutes(item.start.toLong())
                 if (starts <= now || starts > horizon) continue
-                val lead = before + Prep.travelMinutes(item.details)
+                val travel = Prep.travelMinutes(item.details)
+                val own = item.alerts
+                if (own != null) {
+                    // like Google Calendar: each of the event's own notifications, whatever the setting says
+                    for (m in own) result += Reminder(maxOf(starts.minusMinutes((m + travel).toLong()), now), starts, item, m)
+                    continue
+                }
+                if (before == null || !settings.wants(item.kind) || starts > now.plusHours(36)) continue
+                val lead = before + travel
                 result += Reminder(maxOf(starts.minusMinutes(lead.toLong()), now), starts, item)
             }
             day = day.plusDays(1)

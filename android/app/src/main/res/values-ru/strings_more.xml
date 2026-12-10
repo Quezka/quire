@@ -681,4 +681,26 @@
     <string name="meal_food_none">Ничего не найдено.</string>
     <string name="meal_food_offline">Open Food Facts недоступен. Проверьте соединение.</string>
     <string name="meal_favourite">Избранное</string>
+    <string name="notifications">Уведомления</string>
+    <string name="alert_at_start">В начале</string>
+    <string name="alert_day">За 1 день</string>
+    <string name="alert_week">За 1 неделю</string>
+    <string name="alert_default">По умолчанию: %1$s</string>
+    <string name="alert_default_off">По умолчанию: напоминания выключены</string>
+    <string name="alert_none">Без уведомлений</string>
+    <string name="alert_remove">Убрать</string>
+    <string name="alert_add">Добавить уведомление</string>
+    <string name="alert_use_default">По умолчанию</string>
+    <plurals name="alert_minutes">
+        <item quantity="one">За %d минуту</item>
+        <item quantity="few">За %d минуты</item>
+        <item quantity="many">За %d минут</item>
+        <item quantity="other">За %d минут</item>
+    </plurals>
+    <plurals name="alert_hours">
+        <item quantity="one">За %d час</item>
+        <item quantity="few">За %d часа</item>
+        <item quantity="many">За %d часов</item>
+        <item quantity="other">За %d часов</item>
+    </plurals>
 </resources>

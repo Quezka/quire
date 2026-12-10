@@ -20,6 +20,7 @@ data class AgendaItem(
     val weekly: Boolean = false, // an occurrence of a job's weekly schedule (refUid: the job)
     val originDay: LocalDate = day, // for a shift: the day and minute it started
     val originStart: Int = start,
+    val alerts: List<Int>? = null, // an event's own notifications (minutes before); null = the reminder setting
 ) {
     val isMilestone get() = (kind == ItemKind.EVENT || kind == ItemKind.ROUTINE) && end - start == MILESTONE_MINUTES
     val isAllDay get() = kind == ItemKind.EVENT && start == 0 && end == MINUTES_PER_DAY
@@ -88,7 +89,7 @@ object Agenda {
         }
         for (e in events.filter { it.day == day }) {
             items += AgendaItem(ItemKind.EVENT, e.uid, day, e.start, e.end, e.title, e.color,
-                details = e.details)
+                details = e.details, alerts = e.alerts)
         }
         val byUid = jobs.associateBy { it.uid }
         for (s in shifts(jobs, shifts, day.minusDays(1), day)) {
