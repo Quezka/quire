@@ -53,6 +53,7 @@
 
   <!-- Newest first. Every released version needs an entry; tests enforce it. -->
   <releases>
+    <release version="0.62.0" date="2026-12-10"/>
     <release version="0.61.2" date="2026-12-10"/>
     <release version="0.61.1" date="2026-12-10"/>
     <release version="0.61.0" date="2026-12-10"/>

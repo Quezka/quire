@@ -4,6 +4,11 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.62.0] - 2026-12-10
+
+- **Notifications per event, like Google Calendar.** Each event can have its own notifications (at the start, 5 minutes up to a week before), on the computer and on the phone. They come even when the general reminder is off; events you don't touch keep using the reminder setting. Pick them under "Notifications" when you create or edit an event.
+- Phone (Rust preview): add pictures to notes from the photo picker, and share text from any app to Quire to keep it as an idea.
+
 ## [0.61.2] - 2026-12-10
 
 - Focus: choose what you're focusing on from one dropdown, or type a new project beside it (no more rows of buttons). School: the sections are one segmented bar.
