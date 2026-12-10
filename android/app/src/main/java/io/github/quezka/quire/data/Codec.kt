@@ -99,15 +99,22 @@ object Codec {
     fun event(r: SyncRecord): Event? {
         val d = r.data!!
         val day = date(d.strOrNull("day")) ?: return null
+        val alerts = (d["alerts"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.intOrNull }
+            ?.filter { it in 0..ALERT_MAX }?.distinct()?.sorted()
         return Event(r.uid, day, d.int("start"), d.int("end"), d.str("title"), d.str("details"),
-            d.str("color", "#8a8f98"))
+            d.str("color", "#8a8f98"), alerts)
     }
 
     fun eventData(e: Event, previous: JsonObject?) = merged(previous, mapOf(
         "day" to JsonPrimitive(e.day.toString()), "start" to JsonPrimitive(e.start),
         "end" to JsonPrimitive(e.end), "title" to JsonPrimitive(e.title),
         "details" to JsonPrimitive(e.details), "color" to JsonPrimitive(e.color),
+        // null = the reminder setting on every device (the desktop reads a non-list as null)
+        "alerts" to (e.alerts?.let { a -> JsonArray(a.map(::JsonPrimitive)) } ?: JsonNull),
     ))
+
+    /** Longest own notification: one week before (reminders look that far ahead). */
+    const val ALERT_MAX = 10_080
 
     // ---- sleep: one record per day, like the journal ----
 

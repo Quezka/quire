@@ -661,4 +661,22 @@
     <string name="meal_food_none">Nothing found.</string>
     <string name="meal_food_offline">Couldn\'t reach Open Food Facts. Check the connection.</string>
     <string name="meal_favourite">Favourite</string>
+    <string name="notifications">Notifications</string>
+    <string name="alert_at_start">At the start</string>
+    <string name="alert_day">1 day before</string>
+    <string name="alert_week">1 week before</string>
+    <string name="alert_default">Default: %1$s</string>
+    <string name="alert_default_off">Default: reminders are off</string>
+    <string name="alert_none">No notifications</string>
+    <string name="alert_remove">Remove</string>
+    <string name="alert_add">Add notification</string>
+    <string name="alert_use_default">Use default</string>
+    <plurals name="alert_minutes">
+        <item quantity="one">%d minute before</item>
+        <item quantity="other">%d minutes before</item>
+    </plurals>
+    <plurals name="alert_hours">
+        <item quantity="one">%d hour before</item>
+        <item quantity="other">%d hours before</item>
+    </plurals>
 </resources>

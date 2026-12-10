@@ -93,6 +93,21 @@ class FeaturesTest {
         assertEquals("Wake up", feed.next?.title)
     }
 
+    @Test fun anEventsOwnNotificationsComeLikeGoogleCalendarsAndSyncAsAList() {
+        val records = Records(MemoryRowStore())
+        val repo = repo(records)
+        repo.saveEvent(Event(Codec.newUid(), today, 15 * 60, 16 * 60, "Exam", alerts = listOf(0, 60)))
+        repo.saveEvent(Event(Codec.newUid(), today, 17 * 60, 18 * 60, "Gym", alerts = emptyList()))
+        repo.saveEvent(Event(Codec.newUid(), today, 12 * 60, 13 * 60, "Lunch"))
+        val off = ReminderSettings(minutesBefore = null)
+        val plan = ReminderPlan.upcoming(off, today.atTime(10, 0), { repo.day(it).items })
+        assertEquals(listOf("Exam" to today.atTime(14, 0), "Exam" to today.atTime(15, 0)), plan.map { it.item.title to it.at })
+        assertEquals(2, plan.map { it.key }.toSet().size)
+        val withDefault = ReminderPlan.upcoming(ReminderSettings(), today.atTime(10, 0), { repo.day(it).items })
+        assertEquals(setOf("Exam", "Lunch"), withDefault.map { it.item.title }.toSet())
+        assertEquals(listOf(0, 60), repo.day(today).items.first { it.title == "Exam" }.alerts)
+    }
+
     // ---- water ----
 
     @Test fun theWaterGoalMatchesTheDesktop() {
