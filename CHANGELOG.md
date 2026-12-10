@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.61.2] - 2026-12-10
+
+- Focus: choose what you're focusing on from one dropdown, or type a new project beside it (no more rows of buttons). School: the sections are one segmented bar.
+
 ## [0.61.1] - 2026-12-10
 
 - **Tidier pages.** Meals: the week table's columns line up with their headings, meals are tiles with their calories, empty slots are dashed "+" boxes, and today's row is highlighted. Sleep: each time has its label above it, and quality is a row of even round buttons. Focus: the timer ring is no longer cut at the sides. Settings: currency is a dropdown.
