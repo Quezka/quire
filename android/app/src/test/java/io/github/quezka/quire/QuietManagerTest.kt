@@ -46,7 +46,7 @@ class QuietManagerTest {
 
     @Test fun itGoesOnAndComesOffAtTheEnd() {
         quiet.update()
-        assertEquals(NotificationManager.INTERRUPTION_FILTER_ALARMS, system.currentInterruptionFilter)
+        assertEquals(NotificationManager.INTERRUPTION_FILTER_PRIORITY, system.currentInterruptionFilter)
         now = at(11)
         quiet.update()
         assertEquals(NotificationManager.INTERRUPTION_FILTER_ALL, system.currentInterruptionFilter)
@@ -55,7 +55,7 @@ class QuietManagerTest {
 
     @Test fun itComesOffEvenIfThePhoneReportsAnotherSilenceByThen() {
         quiet.update()
-        system.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)  // this used to stay on for good
+        system.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_NONE)  // this used to stay on for good
         now = at(11)
         quiet.update()
         assertEquals(NotificationManager.INTERRUPTION_FILTER_ALL, system.currentInterruptionFilter)

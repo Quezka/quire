@@ -46,7 +46,8 @@ class QuietManager(
         val granted = hasAccess()
         if (status.active && granted && !owned) {
             settings.set("quiet.applied", restoreTo(manager.currentInterruptionFilter).toString())
-            manager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALARMS)
+            // priority (not alarms-only) => quire's own event reminders (bypassDnd channel) still ring
+            manager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
         } else if ((!status.active || !granted) && owned) {
             if (granted) {
                 val before = settings.get("quiet.applied")?.toIntOrNull() ?: NotificationManager.INTERRUPTION_FILTER_ALL
