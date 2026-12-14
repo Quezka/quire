@@ -32,7 +32,7 @@ class Notifier(private val context: Context) {
     companion object {
         // one channel per kind, each with its own icon (2026-11-14): the user can silence one kind and keep the rest;
         // a channel's sound and importance can't change once created, so old ids are deleted in createChannels()
-        const val REMINDERS = "quire_events"
+        const val REMINDERS = "quire_events_v2" // v2: sound + vibration + passes quire quiet (2026-12-14)
         const val WATER = "quire_water"
         const val MEDICINE = "quire_medicine"
         const val SLEEP = "quire_sleep"
@@ -41,7 +41,7 @@ class Notifier(private val context: Context) {
         const val DIGEST = "quire_digest"
         const val NUDGES = "quire_nudges"
         const val NOW = "quire_now"
-        private val OLD_CHANNELS = listOf("reminders", "focus", "school", "reminders_chime", "focus_chime", "school_chime")
+        private val OLD_CHANNELS = listOf("reminders", "focus", "school", "reminders_chime", "focus_chime", "school_chime", "quire_events")
         const val ACTION_REMIND = "io.github.quezka.quire.REMIND"
         const val ACTION_FOCUS = "io.github.quezka.quire.FOCUS"
         const val ACTION_QUIET = "io.github.quezka.quire.QUIET"
@@ -86,7 +86,11 @@ class Notifier(private val context: Context) {
         OLD_CHANNELS.forEach(manager::deleteNotificationChannel)
         val high = NotificationManager.IMPORTANCE_HIGH
         manager.createNotificationChannels(listOf(
-            channel(REMINDERS, R.string.channel_reminders, high),
+            // event reminders must ring: vibrate + pass do not disturb (quire quiet = priority mode)
+            channel(REMINDERS, R.string.channel_reminders, high).apply {
+                enableVibration(true); vibrationPattern = longArrayOf(0, 300, 200, 300)
+                setBypassDnd(true); lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+            },
             channel(WATER, R.string.channel_water, high),
             channel(MEDICINE, R.string.channel_medicine, high),
             channel(SLEEP, R.string.channel_sleep, high),
@@ -148,7 +152,8 @@ class Notifier(private val context: Context) {
             .setCategory(NotificationCompat.CATEGORY_EVENT)
             .setWhen(startsAt).setShowWhen(true)
             .setTimeoutAfter((startsAt - System.currentTimeMillis()).coerceAtLeast(0) + 15 * 60_000L) // gone once it's on
-            .setGroup(REMINDERS)
+            // no group: bundled children can post silently => each event alerts on its own
+            .setOnlyAlertOnce(false).setDefaults(NotificationCompat.DEFAULT_VIBRATE)
             .addAction(0, context.getString(R.string.snooze_5), reminderAction(ACTION_SNOOZE, r.key, id))
             .addAction(0, context.getString(R.string.got_it), reminderAction(ACTION_DISMISS, r.key, id))
             .setContentIntent(openApp(0)).setAutoCancel(true))
