@@ -4,6 +4,10 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.62.2] - 2026-12-14
+
+- **Event reminders are never silent.** On the phone they have their own notification channel with sound and vibration, each event pops up on its own, and they still ring while Quire's quiet time has Do Not Disturb on (quiet time now uses "Priority only" instead of "Alarms only"). On the computer they are urgent notifications that show even in Do Not Disturb (Linux) and stay on screen until dismissed (Windows).
+
 ## [0.62.1] - 2026-12-10
 
 - Settings and other pages fit narrow windows and phone screens: cards no longer run past the right edge, and rows of buttons wrap onto a second line.
