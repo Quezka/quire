@@ -4,6 +4,18 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.63.0] - 2026-12-14
+
+- **A fresh look for every screen.** Bigger text and bigger buttons and click targets, easier to read and to hit.
+- Empty lists and pages now say what goes there and how to add the first item, instead of showing a blank space.
+- Dialog buttons always stay visible, even when the dialog is taller than the window.
+- Every screen fits small laptop screens (1366x768) and narrow windows.
+- Settings is pinned at the bottom of the sidebar.
+- Phone-sized windows: notes open straight in the editor, the bottom bar saves before switching pages, and the quick log and note toolbar fit.
+- Calendar: a tonal bar, the month view without a side column, and course chips that wrap.
+- Focus controls are centred, the meals week is easier to read, every shift row opens, and routine days fit in one row.
+- Passwords scroll and have copy buttons right in each row; Medicine shows a single Add medicine button when the list is empty.
+
 ## [0.62.2] - 2026-12-14
 
 - **Event reminders are never silent.** On the phone they have their own notification channel with sound and vibration, each event pops up on its own, and they still ring while Quire's quiet time has Do Not Disturb on (quiet time now uses "Priority only" instead of "Alarms only"). On the computer they are urgent notifications that show even in Do Not Disturb (Linux) and stay on screen until dismissed (Windows).
