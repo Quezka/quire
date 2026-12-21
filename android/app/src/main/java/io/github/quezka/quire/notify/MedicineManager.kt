@@ -29,6 +29,7 @@ class MedicineManager(
     }
 
     fun plan() {
+        if (settings.get("medicine.remind") == "0") { notifier.wakeAt(Notifier.ACTION_MEDICINE, null); return }
         val time = now()
         val minute = time.hour * 60 + time.minute
         val today = time.toLocalDate()

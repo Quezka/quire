@@ -109,7 +109,8 @@ private const val TODAY_PAGE = DAYS / 2
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TodayScreen(container: Container, version: Int, openTask: (String) -> Unit, newTask: (LocalDate) -> Unit) {
+fun TodayScreen(container: Container, version: Int, openTask: (String) -> Unit, newTask: (LocalDate) -> Unit,
+                openAsk: () -> Unit = {}) {
     var digest by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
     digest?.let { (title, lines) ->
         androidx.compose.material3.AlertDialog(onDismissRequest = { digest = null },
@@ -191,7 +192,7 @@ TopAppBar(
                     scaleX = scale; scaleY = scale
                 }) {
                     DayPage(container, version, dayOf(page), today, openTask, onItem = { editing = it }, logged = ::showLogged,
-                        glass = glass)
+                        openAsk = openAsk, glass = glass)
                 }
             }
         }
@@ -238,7 +239,7 @@ TopAppBar(
 @Composable
 private fun DayPage(container: Container, version: Int, day: LocalDate, today: LocalDate,
                     openTask: (String) -> Unit, onItem: (AgendaItem) -> Unit, logged: (Logged) -> Unit,
-                    glass: PaddingValues = PaddingValues()) {
+                    openAsk: () -> Unit, glass: PaddingValues = PaddingValues()) {
     val repo = container.repository
     val agenda = remember(version, day) { repo.day(day) }
     // The minute of the day, ticking, for the "now" line (today only).
@@ -260,6 +261,7 @@ private fun DayPage(container: Container, version: Int, day: LocalDate, today: L
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (isToday) {
+            item(key = "ask") { AskEntry(openAsk) }
             item(key = "now-card") { NowCard(container, version, agenda.items, minute) }
             item(key = "quick-title") { SectionTitle(stringResource(R.string.quick_log)) }
             item(key = "quick") { QuickLog(container, version, logged) }

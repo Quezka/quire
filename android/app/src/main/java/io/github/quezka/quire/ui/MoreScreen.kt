@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Class
 import androidx.compose.material.icons.filled.Key
@@ -65,6 +66,7 @@ TopAppBar(title = { Text(stringResource(R.string.nav_more)) }, colors = TopAppBa
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(glass).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val timer = container.focus.timer
+            MoreRow(Icons.Filled.AutoAwesome, stringResource(R.string.ask_title), stringResource(R.string.ask_hint)) { open(Page.ASK) }
             MoreRow(Icons.Filled.School, stringResource(R.string.nav_school),
                 if (school.connected) school.student.ifEmpty { school.username } else stringResource(R.string.school_not_connected)) {
                 open(Page.SCHOOL)

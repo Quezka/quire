@@ -17,8 +17,8 @@ import java.time.ZoneId
  */
 class BedsideProvider : ContentProvider() {
     object Contract {
-        const val AUTHORITY = "io.github.quezka.quire.bedside"
-        const val PERMISSION = "io.github.quezka.quire.permission.READ_BEDSIDE"
+        const val AUTHORITY = io.github.quezka.quire.BuildConfig.APPLICATION_ID + ".bedside"
+        const val PERMISSION = io.github.quezka.quire.BuildConfig.APPLICATION_ID + ".permission.READ_BEDSIDE"
         val FEED: Uri = Uri.parse("content://$AUTHORITY/feed")
 
         const val GENERATED_MS = "generated_ms"

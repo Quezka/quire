@@ -40,3 +40,12 @@ capture (phone): `capture/CaptureActivity` (widget, tile `IdeaTileService`, `res
 ! shortcut XML extras = strings -> `MainActivity.tabExtra/newTaskExtra` read int|str
 reminders: `notify/Reminders.kt` `Prep` (notes `travel: N`, `- item` = bring); snooze in setting `reminders.snoozed`
 assistant: main thing per day = phone setting `assistant.main.<day>` (not synced); `capture/PlanTomorrowActivity` from evening digest; nudges max 2/day (`assistant.nudged.<day>`), 2nd only if overdue; `AssistantManager.digestParts` = one builder for notif + Today button
+
+## ask quire (branch `ai-core`, 2026-12-21)
+on-device assistant, phone only ; model = gemini nano (aicore, `genai-prompt`) ; ! no network model
+`domain/Ask.kt` = prompt + reply parser (pure) ; `ask/` = port `LanguageModel`, adapter `GeminiNano`, `AskController` (talk in memory only) ; `ui/AskScreen.kt`
+reply = line protocol `ANSWER|TASK|EVENT|IDEA|DONE` ; bad line -> unclear, no guess ; save only from user tap (`confirm`), then undo
+prompt data = 7 days agenda, later events, open tasks, keyword-matched notes + ideas ; ! no school register, passwords, medicine, pay
+build `./gradlew assembleAi` -> app id `io.github.quezka.quire.ai`, name "Quire AI", beside real quire ; same sync account = same data (writes sync too)
+preview seeds reminders off (`quietPreview`) <- double alerts ; self-update off
+manifest authority + permission use `${applicationId}` ; `src/ai/res/xml/shortcuts.xml` = copy of main with other targetPackage, keep same

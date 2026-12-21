@@ -4,6 +4,12 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.63.0-ai1] - 2026-12-21 (Android preview)
+
+- **Ask Quire.** Ask about your day, tasks and notes in your own words, or say what to add. It runs on the phone with Gemini Nano, so it needs a phone that supports it.
+- Nothing is changed until you tap to confirm, and every change can be undone.
+- It installs as a separate app, "Quire AI", beside Quire. Its reminders start switched off so you don't get each one twice.
+
 ## [0.63.0] - 2026-12-14
 
 - **A fresh look for every screen.** Bigger text and bigger buttons and click targets, easier to read and to hit.

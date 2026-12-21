@@ -68,7 +68,7 @@ import io.github.quezka.quire.ui.WorkScreen
 import java.time.LocalDate
 
 /** Pages reached from the More tab. */
-enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS, PASSWORDS, MEALS }
+enum class Page { SCHOOL, WORK, FOCUS, SLEEP, WATER, MEDICINE, COURSES, SETTINGS, IDEAS, PASSWORDS, MEALS, ASK }
 
 class MainActivity : ComponentActivity() {
     companion object {
@@ -76,6 +76,7 @@ class MainActivity : ComponentActivity() {
         const val TAB_SCHOOL = 10
         const val TAB_FOCUS = 12
         const val TAB_IDEAS = 18
+        private const val ASKING = "ask:" // != any note uid
     }
 
     private var requested by mutableStateOf<Int?>(null)
@@ -95,6 +96,7 @@ class MainActivity : ComponentActivity() {
                 var tab by rememberSaveable { mutableStateOf(0) }
                 var page by rememberSaveable { mutableStateOf<Page?>(null) }
                 var openNote by rememberSaveable { mutableStateOf<String?>(null) }
+                var asking by rememberSaveable { mutableStateOf(false) } // over the tabs, like a note
                 var editingTask by rememberSaveable { mutableStateOf<String?>(null) }
                 var newTaskDue by rememberSaveable { mutableStateOf<LocalDate?>(null) }
                 var newTask by rememberSaveable { mutableStateOf(false) }
@@ -104,7 +106,8 @@ class MainActivity : ComponentActivity() {
                     when (val r = requested) {
                         null -> Unit
                         in 0..4 -> { tab = r; page = null }
-                        else -> { tab = 4; page = Page.entries[r - 10] }
+                        10 + Page.ASK.ordinal -> asking = true
+                        else -> { tab = 4; page = Page.entries[r - 10]; asking = false }
                     }
                     requested = null
                 }
@@ -117,9 +120,12 @@ class MainActivity : ComponentActivity() {
                 }
                 AskForNotifications()
 
-                AnimatedContent(openNote, transitionSpec = { push(forward = targetState != null) },
+                BackHandler(enabled = asking) { asking = false }
+                AnimatedContent(if (asking) ASKING else openNote, transitionSpec = { push(forward = targetState != null) },
                     label = "note") { note ->
-                    if (note != null) {
+                    if (note == ASKING) {
+                        io.github.quezka.quire.ui.AskScreen(container.ask, container.repository.today()) { asking = false }
+                    } else if (note != null) {
                         Scaffold(containerColor = Color.Transparent) { padding ->
                             // The editor lifts itself above the keyboard; the bar's own inset is already in `padding`.
                             Box(Modifier.padding(padding).consumeWindowInsets(padding)) {
@@ -153,14 +159,14 @@ class MainActivity : ComponentActivity() {
                                 HorizontalPager(tabs, Modifier.fillMaxSize(), beyondViewportPageCount = 1, key = { it }) { shown ->
                                     when (shown) {
                                         0 -> TodayScreen(container, version,
-                                            openTask = { editingTask = it },
+                                            openTask = { editingTask = it }, openAsk = { asking = true },
                                             newTask = { newTaskDue = it; newTask = true })
                                         1 -> WeekScreen(container.repository, version) { editingTask = it }
                                         2 -> TasksScreen(container.repository, version) { uid ->
                                             if (uid == null) { newTaskDue = null; newTask = true } else editingTask = uid
                                         }
                                         3 -> NotesScreen(container.repository, version) { openNote = it }
-                                        else -> MorePages(container, version, page) { page = it }
+                                        else -> MorePages(container, version, page) { if (it == Page.ASK) asking = true else page = it }
                                     }
                                 }
                               }
@@ -222,6 +228,7 @@ private fun MorePages(container: Container, version: Int, page: Page?, open: (Pa
             Page.SETTINGS -> SettingsScreen(container, back)
             Page.IDEAS -> io.github.quezka.quire.ui.IdeasScreen(container, version, back)
             Page.PASSWORDS -> io.github.quezka.quire.ui.PasswordsScreen(container, back)
+            Page.ASK -> Unit // drawn over the tabs
             Page.MEALS -> io.github.quezka.quire.ui.MealsScreen(container, version, back)
         }
         }

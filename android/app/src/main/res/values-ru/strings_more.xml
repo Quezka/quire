@@ -703,4 +703,47 @@
         <item quantity="many">За %d часов</item>
         <item quantity="other">За %d часов</item>
     </plurals>
+    <!-- ask quire: on-device assistant -->
+    <string name="ask_title">Спросить Quire</string>
+    <string name="ask_new">Новый разговор</string>
+    <string name="ask_hello">Что вам нужно?</string>
+    <string name="ask_private">Ответы готовятся на этом телефоне, а не в интернете.</string>
+    <string name="ask_try_today">Что у меня сегодня?</string>
+    <string name="ask_try_first">С чего мне начать?</string>
+    <string name="ask_try_free">Когда я свободен на этой неделе?</string>
+    <string name="ask_try_task">Напомни собрать рюкзак завтра</string>
+    <string name="ask_placeholder">Спросите или добавьте</string>
+    <string name="ask_send">Отправить</string>
+    <string name="ask_stop">Остановить</string>
+    <string name="ask_thinking">Думаю…</string>
+    <string name="ask_edit">Изменить вопрос</string>
+    <string name="ask_retry">Повторить</string>
+    <string name="ask_unavailable_title">Этот телефон пока не может запустить ассистента</string>
+    <string name="ask_unavailable">Нужен Gemini Nano, встроенный ИИ некоторых телефонов. Если он у вас есть, обновите Android AICore и проверьте снова.</string>
+    <string name="ask_open_store">Открыть Play Маркет</string>
+    <string name="ask_check_again">Проверить снова</string>
+    <string name="ask_download_title">Скачайте модель ассистента</string>
+    <string name="ask_download_why">Android скачивает Gemini Nano один раз для всех приложений. Модель большая, используйте Wi-Fi.</string>
+    <string name="ask_download">Скачать</string>
+    <string name="ask_downloading_title">Модель скачивается</string>
+    <string name="ask_downloading">Эту страницу можно закрыть. Загрузка продолжится.</string>
+    <string name="ask_add_task">Добавить задачу</string>
+    <string name="ask_add_event">Добавить событие</string>
+    <string name="ask_add_idea">Сохранить идею</string>
+    <string name="ask_finish">Отметить выполненной</string>
+    <string name="ask_task_added">Задача добавлена</string>
+    <string name="ask_event_added">Событие добавлено</string>
+    <string name="ask_idea_added">Идея сохранена</string>
+    <string name="ask_finished">Отмечена выполненной</string>
+    <string name="ask_drop">Убрать</string>
+    <string name="ask_dropped">Убрано</string>
+    <string name="ask_busy">ИИ телефона занят. Подождите немного и повторите.</string>
+    <string name="ask_quota">ИИ телефона пока исчерпал лимит. Повторите позже.</string>
+    <string name="ask_background">Ответ прервался, потому что Quire не был на экране. Повторите и не закрывайте его.</string>
+    <string name="ask_too_long">Слишком много текста за один раз. Спросите о чём-то поменьше.</string>
+    <string name="ask_gone">ИИ телефона сейчас недоступен. Повторите позже.</string>
+    <string name="ask_disk">Не хватает места для модели. Освободите место и повторите.</string>
+    <string name="ask_unclear">Не удалось понять. Скажите иначе, для события укажите день и время.</string>
+    <string name="ask_failed">Ответ не получен. Повторите.</string>
+    <string name="ask_hint">Вопросы и быстрые записи, только на этом телефоне</string>
 </resources>

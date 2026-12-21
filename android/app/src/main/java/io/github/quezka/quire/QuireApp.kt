@@ -62,12 +62,26 @@ class Container(
     val assistant = io.github.quezka.quire.notify.AssistantManager(repository, settings, notifier, hub, water)
     val school = SchoolSync(Classeviva(), repository, RegisterStore(settings), settings, KeystoreBox())
     val updater = Updater(context)
+    private val askScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate)
+    /** on-device assistant ; ! model = local only */
+    val ask = io.github.quezka.quire.ask.AskController(repository, io.github.quezka.quire.ask.GeminiNano(), askScope) {
+        java.util.Locale.getDefault().getDisplayLanguage(java.util.Locale.ENGLISH)
+    }
 
     /** The register sync's state, for the School screen. */
     val schoolState = MutableStateFlow(SchoolState())
     private val schoolLock = Mutex()
 
+    /** preview build beside real quire, same synced data -> each reminder twice ; off once, user can switch on */
+    private fun quietPreview() {
+        if (!BuildConfig.AI_PREVIEW || settings.get("preview.seeded") != null) return
+        for (key in listOf("reminders.events", "reminders.classes", "reminders.shifts", "assistant.digest", "assistant.nudges",
+            "assistant.glance", "water.remind", "sleep.remind", "medicine.remind")) settings.set(key, "0")
+        settings.set("preview.seeded", "1")
+    }
+
     fun start() {
+        quietPreview()
         notifier.createChannels()
         io.github.quezka.quire.ui.currencyCode = settings.get("currency") ?: "EUR"
         sync.start()

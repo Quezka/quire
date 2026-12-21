@@ -21,4 +21,11 @@
             <extra android:name="tab" android:value="18" />
         </intent>
     </shortcut>
+    <shortcut android:shortcutId="ask" android:enabled="true" android:icon="@drawable/ic_shortcut_ideas"
+        android:shortcutShortLabel="@string/ask_title">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.quezka.quire"
+            android:targetClass="io.github.quezka.quire.MainActivity">
+            <extra android:name="tab" android:value="21" />
+        </intent>
+    </shortcut>
 </shortcuts>

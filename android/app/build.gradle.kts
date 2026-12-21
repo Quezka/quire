@@ -28,6 +28,7 @@ android {
         targetSdk = 35
         versionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
         versionName = desktopVersion
+        buildConfigField("boolean", "AI_PREVIEW", "false")
         // Phones only (Tesseract ships native code per ABI); keeps the APK small.
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -54,6 +55,14 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (secret("QUIRE_KEYSTORE") != null) signingConfig = signingConfigs.getByName("release")
+        }
+        // `assembleAi`: own app id -> installs beside real quire ; same code as release
+        create("ai") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".ai"
+            versionNameSuffix = "-ai1"
+            buildConfigField("boolean", "AI_PREVIEW", "true")
         }
     }
     compileOptions {
@@ -97,6 +106,8 @@ dependencies {
     // Reading printed handouts into notes, offline (Apache-2.0; models in assets/tessdata).
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.7.0")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+    // gemini nano via aicore, on phone only ; 1.0.0 = kotlin 2.0 metadata ok
+    implementation("com.google.mlkit:genai-prompt:1.0.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")

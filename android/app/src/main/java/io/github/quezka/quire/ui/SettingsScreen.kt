@@ -114,7 +114,7 @@ fun SettingsScreen(container: Container, back: () -> Unit) {
             AssistantPanel(container)
             RemindersPanel(container)
             QuietPanel(container)
-            UpdatesPanel(container)
+            if (!io.github.quezka.quire.BuildConfig.AI_PREVIEW) UpdatesPanel(container)
             CurrencyPanel(container)
             Panel(stringResource(R.string.about)) {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME))

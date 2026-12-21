@@ -54,6 +54,7 @@ class Updater(private val context: Context) {
 
     /** The newer release, or null when this is the latest. Network. */
     fun check(): Release? {
+        if (BuildConfig.AI_PREVIEW) return null // release apk = other app id
         val text = try {
             val c = URL(FEED).openConnection() as HttpURLConnection
             c.setRequestProperty("Accept", "application/vnd.github+json")

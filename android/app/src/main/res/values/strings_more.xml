@@ -679,4 +679,47 @@
         <item quantity="one">%d hour before</item>
         <item quantity="other">%d hours before</item>
     </plurals>
+    <!-- ask quire: on-device assistant -->
+    <string name="ask_title">Ask Quire</string>
+    <string name="ask_new">New conversation</string>
+    <string name="ask_hello">What do you need?</string>
+    <string name="ask_private">Answers are worked out on this phone, not online.</string>
+    <string name="ask_try_today">What is on today?</string>
+    <string name="ask_try_first">What should I do first?</string>
+    <string name="ask_try_free">When am I free this week?</string>
+    <string name="ask_try_task">Remind me to pack my bag tomorrow</string>
+    <string name="ask_placeholder">Ask or add something</string>
+    <string name="ask_send">Send</string>
+    <string name="ask_stop">Stop</string>
+    <string name="ask_thinking">Thinking…</string>
+    <string name="ask_edit">Edit question</string>
+    <string name="ask_retry">Try again</string>
+    <string name="ask_unavailable_title">This phone can’t run the assistant yet</string>
+    <string name="ask_unavailable">It needs Gemini Nano, the AI built into some phones. If yours has it, update Android AICore and check again.</string>
+    <string name="ask_open_store">Open Play Store</string>
+    <string name="ask_check_again">Check again</string>
+    <string name="ask_download_title">Download the assistant’s model</string>
+    <string name="ask_download_why">Android downloads Gemini Nano once and shares it between apps. It is large, so use Wi-Fi.</string>
+    <string name="ask_download">Download</string>
+    <string name="ask_downloading_title">Downloading the model</string>
+    <string name="ask_downloading">You can leave this page. The download continues.</string>
+    <string name="ask_add_task">Add task</string>
+    <string name="ask_add_event">Add event</string>
+    <string name="ask_add_idea">Save idea</string>
+    <string name="ask_finish">Mark as done</string>
+    <string name="ask_task_added">Task added</string>
+    <string name="ask_event_added">Event added</string>
+    <string name="ask_idea_added">Idea saved</string>
+    <string name="ask_finished">Marked as done</string>
+    <string name="ask_drop">Discard</string>
+    <string name="ask_dropped">Discarded</string>
+    <string name="ask_busy">The phone’s AI is busy. Wait a moment, then try again.</string>
+    <string name="ask_quota">The phone’s AI has reached its limit for now. Try again later.</string>
+    <string name="ask_background">The answer stopped because Quire wasn’t on screen. Try again and keep it open.</string>
+    <string name="ask_too_long">That was too much to read at once. Ask about something smaller.</string>
+    <string name="ask_gone">The phone’s AI isn’t available right now. Try again later.</string>
+    <string name="ask_disk">There isn’t enough free space for the model. Free some space, then try again.</string>
+    <string name="ask_unclear">I didn’t understand that. Say it another way, with the day and time if it’s an event.</string>
+    <string name="ask_failed">The answer didn’t come through. Try again.</string>
+    <string name="ask_hint">Questions and quick adding, on this phone only</string>
 </resources>

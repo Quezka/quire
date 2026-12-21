@@ -190,4 +190,26 @@ class ScreenshotTest {
         compose.setContent { Shell(4) { SettingsScreen(c) {} } }
         shoot("settings")
     }
+
+    private fun askShot(name: String, replies: List<String>, questions: List<String>,
+                        found: io.github.quezka.quire.ask.ModelState = io.github.quezka.quire.ask.ModelState.READY, confirm: Int? = null) {
+        val c = io.github.quezka.quire.ask.AskController(repo(), FakeModel(replies, found),
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined)) { "English" }
+        c.check()
+        questions.forEach(c::ask)
+        confirm?.let { c.confirm(c.state.value.turns[it].id) }
+        compose.setContent { QuireTheme { io.github.quezka.quire.ui.AskScreen(c, today) {} } }
+        shoot(name)
+    }
+    private val askReplies = listOf("ANSWER: You have three things left today:\n- Lunch with Sam at 12:00\n- PE at 14:00 in the gym\n- Study group at 16:00",
+        "TASK: Bring the signed form | 2026-09-24", "EVENT: Dentist | 2026-09-25 | 15:00 | none")
+    private val askQuestions = listOf("What is on today?", "Remind me to bring the signed form tomorrow", "Dentist on Friday at 3 pm")
+
+    @Test fun askEmpty() = askShot("ask_empty", emptyList(), emptyList())
+    @Test fun askTalk() = askShot("ask_talk", askReplies, askQuestions, confirm = 1)
+    @Test @Config(qualifiers = "+night") fun askTalkDark() = askShot("ask_talk_dark", askReplies, askQuestions, confirm = 1)
+    @Test @Config(qualifiers = "+ru") fun askTalkRu() = askShot("ask_talk_ru", askReplies, askQuestions, confirm = 1)
+    @Test @Config(qualifiers = "+it") fun askDownloadIt() = askShot("ask_download_it", emptyList(), emptyList(), io.github.quezka.quire.ask.ModelState.DOWNLOADABLE)
+    @Test @Config(qualifiers = "+ru") fun askUnavailableRu() = askShot("ask_unavailable_ru", emptyList(), emptyList(), io.github.quezka.quire.ask.ModelState.UNAVAILABLE)
+    @Test fun askUnclear() = askShot("ask_unclear", listOf("EVENT: Dentist | friday"), listOf("Dentist on Friday"))
 }

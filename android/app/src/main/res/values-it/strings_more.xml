@@ -679,4 +679,47 @@
         <item quantity="one">%d ora prima</item>
         <item quantity="other">%d ore prima</item>
     </plurals>
+    <!-- ask quire: on-device assistant -->
+    <string name="ask_title">Chiedi a Quire</string>
+    <string name="ask_new">Nuova conversazione</string>
+    <string name="ask_hello">Di cosa hai bisogno?</string>
+    <string name="ask_private">Le risposte vengono elaborate su questo telefono, non online.</string>
+    <string name="ask_try_today">Cosa c’è oggi?</string>
+    <string name="ask_try_first">Cosa faccio per prima cosa?</string>
+    <string name="ask_try_free">Quando sono libero questa settimana?</string>
+    <string name="ask_try_task">Ricordami di preparare lo zaino domani</string>
+    <string name="ask_placeholder">Chiedi o aggiungi qualcosa</string>
+    <string name="ask_send">Invia</string>
+    <string name="ask_stop">Ferma</string>
+    <string name="ask_thinking">Sto pensando…</string>
+    <string name="ask_edit">Modifica domanda</string>
+    <string name="ask_retry">Riprova</string>
+    <string name="ask_unavailable_title">Questo telefono non può ancora usare l’assistente</string>
+    <string name="ask_unavailable">Serve Gemini Nano, l’IA integrata in alcuni telefoni. Se il tuo ce l’ha, aggiorna Android AICore e ricontrolla.</string>
+    <string name="ask_open_store">Apri il Play Store</string>
+    <string name="ask_check_again">Ricontrolla</string>
+    <string name="ask_download_title">Scarica il modello dell’assistente</string>
+    <string name="ask_download_why">Android scarica Gemini Nano una sola volta e lo condivide tra le app. È grande: usa il Wi-Fi.</string>
+    <string name="ask_download">Scarica</string>
+    <string name="ask_downloading_title">Scaricamento del modello</string>
+    <string name="ask_downloading">Puoi lasciare questa pagina. Lo scaricamento continua.</string>
+    <string name="ask_add_task">Aggiungi attività</string>
+    <string name="ask_add_event">Aggiungi evento</string>
+    <string name="ask_add_idea">Salva idea</string>
+    <string name="ask_finish">Segna come fatta</string>
+    <string name="ask_task_added">Attività aggiunta</string>
+    <string name="ask_event_added">Evento aggiunto</string>
+    <string name="ask_idea_added">Idea salvata</string>
+    <string name="ask_finished">Segnata come fatta</string>
+    <string name="ask_drop">Scarta</string>
+    <string name="ask_dropped">Scartato</string>
+    <string name="ask_busy">L’IA del telefono è occupata. Aspetta un momento, poi riprova.</string>
+    <string name="ask_quota">L’IA del telefono ha raggiunto il limite per ora. Riprova più tardi.</string>
+    <string name="ask_background">La risposta si è fermata perché Quire non era sullo schermo. Riprova e tienilo aperto.</string>
+    <string name="ask_too_long">Era troppo da leggere in una volta. Chiedi qualcosa di più piccolo.</string>
+    <string name="ask_gone">L’IA del telefono non è disponibile ora. Riprova più tardi.</string>
+    <string name="ask_disk">Non c’è abbastanza spazio per il modello. Libera spazio, poi riprova.</string>
+    <string name="ask_unclear">Non ho capito. Dillo in un altro modo, con giorno e ora se è un evento.</string>
+    <string name="ask_failed">La risposta non è arrivata. Riprova.</string>
+    <string name="ask_hint">Domande e aggiunte rapide, solo su questo telefono</string>
 </resources>
