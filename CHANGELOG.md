@@ -4,6 +4,14 @@ All notable changes to Quire. Versions follow [Semantic Versioning](https://semv
 patch for fixes, minor for new features, major for breaking changes (while below 1.0,
 breaking changes bump the minor version).
 
+## [0.64.0] - 2026-12-31
+
+- **Sync runs by itself again on the computer.** Quire syncs a few seconds after it starts, every five minutes, and 15 seconds after your last change, whichever page is open and also while it runs in the background. Until now it only synced when you pressed Sync now.
+- If the connection drops, Quire quietly tries again later, waiting longer each time. The reason is shown in Settings, under Sync.
+- A note you have open is updated when it changes on another device, so typing in it no longer overwrites the newer text.
+- Changes you make while a sync is running are sent right after it.
+- Signing in to sync now finishes even if you leave Settings while it connects.
+
 ## [0.63.0] - 2026-12-14
 
 - **A fresh look for every screen.** Bigger text and bigger buttons and click targets, easier to read and to hit.
